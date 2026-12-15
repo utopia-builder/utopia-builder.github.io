@@ -1,6 +1,6 @@
 // Videos outside the home reel play while hovered, or while on screen on touch devices.
 (function () {
-  var vids = document.querySelectorAll('video:not([autoplay])');
+  var vids = document.querySelectorAll('video:not([autoplay]):not([controls])');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) { document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); return; }
   var touch = window.matchMedia('(hover: none)').matches;

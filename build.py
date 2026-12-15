@@ -35,15 +35,19 @@ def media(slug):
     for n in names:
         w, h = jpeg_size(os.path.join(d, n))
         video = n[:-4] + ".mp4"
+        has = lambda ext: os.path.exists(os.path.join(d, n[:-4] + ext))
+        # NN.controls marks a film with a play bar and sound; NN.loop marks a silent loop that plays by itself
         out.append({"src": f"/assets/work/{slug}/{n}", "w": w, "h": h,
-                    "video": f"/assets/work/{slug}/{video}" if os.path.exists(os.path.join(d, video)) else None})
+                    "video": f"/assets/work/{slug}/{video}" if has(".mp4") else None,
+                    "controls": has(".controls"), "auto": has(".loop")})
     return out
 
 
 def figure(m, alt, cls=""):
     if m["video"]:
         auto = 'autoplay preload="metadata"' if m.get("auto") else 'preload="none"'
-        inner = (f'<video muted loop playsinline {auto} poster="{m["src"]}" '
+        mode = 'controls playsinline preload="none"' if m.get("controls") else f'muted loop playsinline {auto}'
+        inner = (f'<video {mode} poster="{m["src"]}" '
                  f'width="{m["w"]}" height="{m["h"]}"><source src="{m["video"]}" type="video/mp4"></video>')
     else:
         inner = f'<img src="{m["src"]}" alt="{e(alt)}" width="{m["w"]}" height="{m["h"]}" loading="lazy">'
