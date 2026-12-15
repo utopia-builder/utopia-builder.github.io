@@ -42,7 +42,8 @@ def media(slug):
 
 def figure(m, alt, cls=""):
     if m["video"]:
-        inner = (f'<video muted loop playsinline preload="none" poster="{m["src"]}" '
+        auto = 'autoplay preload="metadata"' if m.get("auto") else 'preload="none"'
+        inner = (f'<video muted loop playsinline {auto} poster="{m["src"]}" '
                  f'width="{m["w"]}" height="{m["h"]}"><source src="{m["video"]}" type="video/mp4"></video>')
     else:
         inner = f'<img src="{m["src"]}" alt="{e(alt)}" width="{m["w"]}" height="{m["h"]}" loading="lazy">'
@@ -51,7 +52,11 @@ def figure(m, alt, cls=""):
 
 def cover(p):
     if p["slug"] == "bite-size-advent":
-        return {"src": "/assets/doors/door-03.jpg", "w": 1080, "h": 1350, "video": "/assets/doors/door-03.mp4"}
+        return {"src": "/assets/doors/door-04.jpg", "w": 1080, "h": 1350, "video": "/assets/doors/door-04.mp4", "auto": True}
+    c = os.path.join(ROOT, "assets/work", p["slug"], "cover.jpg")
+    if os.path.exists(c):
+        w, h = jpeg_size(c)
+        return {"src": f'/assets/work/{p["slug"]}/cover.jpg', "w": w, "h": h, "video": None}
     ms = media(p["slug"])
     return ms[0] if ms else None
 
