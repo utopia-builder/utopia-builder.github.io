@@ -56,14 +56,17 @@ def cover(p):
     return ms[0] if ms else None
 
 
-def tile(p, big=False):
+def tile(p, cls):
     c = cover(p)
-    if c:
-        pic = figure(c, p["title"], "tile-media")
-    else:
-        pic = f'<figure class="tile-media empty"><span>{e(p["client"])}</span></figure>'
-    return (f'<a class="tile{" tile-big" if big else ""}" href="/work/{p["slug"]}/">{pic}'
+    pic = figure(c, p["title"], "tile-media") if c else f'<figure class="tile-media empty"><span>{e(p["client"])}</span></figure>'
+    return (f'<a class="tile {cls}" href="/work/{p["slug"]}/">{pic}'
             f'<p class="eyebrow">{e(p["client"])} · {e(p["year"])}</p><h3>{e(p["title"])}</h3></a>')
+
+
+def section(label, content, cls=""):
+    """The site's one layout pattern: a label in columns 1-4, content in columns 5-12."""
+    return (f'<section class="wrap grid band {cls}"><div class="label">{label}</div>'
+            f'<div class="content grid sub">{content}</div></section>')
 
 
 def page(title, body, path, desc=""):
@@ -82,14 +85,14 @@ def page(title, body, path, desc=""):
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header class="top wrap"><a class="mark" href="/">{e(SITE['name'])}</a><nav>{nav}</nav></header>
+<header class="top wrap grid"><a class="mark" href="/">{e(SITE['name'])}</a><nav>{nav}</nav></header>
 <main>
 {body}
 </main>
-<footer class="foot"><div class="wrap">
-<p class="foot-line">Let's work together.</p>
+<footer class="foot wrap grid">
+<p class="foot-line"><a href="/contact/">Let's work together.</a></p>
 <nav>{mail}<a href="{SITE['instagram']}">Instagram</a><a href="{SITE['linkedin']}">LinkedIn</a></nav>
-</div></footer>
+</footer>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
@@ -100,89 +103,79 @@ def page(title, body, path, desc=""):
         f.write(doc)
 
 
+def hero(eyebrow, title, lede=""):
+    l = f'<p class="lede">{e(lede)}</p>' if lede else ""
+    return f'<section class="wrap grid hero"><p class="eyebrow">{eyebrow}</p><h1>{e(title)}</h1>{l}</section>'
+
+
 def home():
     reel = "".join(
         f'<figure><video muted loop playsinline autoplay preload="metadata" poster="/assets/doors/door-{n:02d}.jpg" width="720" height="900">'
-        f'<source src="/assets/doors/door-{n:02d}.mp4" type="video/mp4"></video></figure>' for n in (1, 3, 7, 10, 13))
-    feat = [p for p in PROJECTS if p["slug"] in ("baby-le-bebe", "bite-size-advent", "sous-le-manteau", "cheribe", "for-the-boys")]
-    tiles = "".join(tile(p, i == 0) for i, p in enumerate(feat))
-    body = f"""<section class="hero wrap">
-<p class="eyebrow">{e(SITE['roles'])}</p>
-<h1>{e(SITE['statement'])}</h1>
-<p class="lede">{e(SITE['intro'])}</p>
-</section>
-<section class="reel" aria-label="Bite Size Advent door animations">{reel}</section>
-<section class="wrap block">
-<div class="rule"><h2>Selected work</h2><a href="/work/">All work</a></div>
-<div class="grid two">{tiles}</div>
-</section>
-<section class="wrap block about-teaser">
-<p class="eyebrow">About</p>
-<p class="big">{e(SITE['about'][0])}</p>
-<p><a class="more" href="/about/">More about Remy</a></p>
-</section>"""
+        f'<source src="/assets/doors/door-{n:02d}.mp4" type="video/mp4"></video></figure>' for n in (1, 3, 5, 7, 10, 13))
+    feat = [p for p in PROJECTS if p["slug"] in ("baby-le-bebe", "bite-size-advent", "sous-le-manteau", "cheribe", "alasalwa")]
+    tiles = "".join(tile(p, "s8 wide" if i == 0 else "s4") for i, p in enumerate(feat))
+    body = (hero(e(SITE["roles"]), SITE["statement"], SITE["intro"])
+            + f'<section class="wrap grid reel" aria-label="Bite Size Advent door animations">{reel}</section>'
+            + section('<h2>Selected work</h2><p><a class="more" href="/work/">All work</a></p>', tiles)
+            + section('<h2>About</h2>', f'<p class="big s8">{e(SITE["about"][0])}</p>'
+                      f'<p class="s8"><a class="more" href="/about/">More about Remy</a></p>'))
     page(f"{SITE['name']} · Creative Director", body, "index.html")
 
 
 def work():
-    tiles = "".join(tile(p) for p in PROJECTS)
-    page(f"Work · {SITE['name']}", f'<section class="wrap hero small"><h1>Work</h1></section>'
-         f'<section class="wrap block"><div class="grid three">{tiles}</div></section>', "work/index.html")
+    tiles = "".join(tile(p, "s4") for p in PROJECTS)
+    page(f"Work · {SITE['name']}", hero("Selected projects", "Work")
+         + f'<section class="wrap grid band index">{tiles}</section>', "work/index.html")
 
 
 def meta(p):
     dl = "".join(f"<li>{e(d)}</li>" for d in p["deliverables"])
-    return (f'<section class="wrap meta"><div><p class="eyebrow">Client</p><p>{e(p["client"])}</p></div>'
-            f'<div><p class="eyebrow">Year</p><p>{e(p["year"])}</p></div>'
-            f'<div><p class="eyebrow">Role</p><p>{e(p["role"])}</p></div>'
-            f'<div><p class="eyebrow">Deliverables</p><ul>{dl}</ul></div></section>')
+    return (f'<dl class="meta"><div><dt class="eyebrow">Client</dt><dd>{e(p["client"])}</dd></div>'
+            f'<div><dt class="eyebrow">Year</dt><dd>{e(p["year"])}</dd></div>'
+            f'<div><dt class="eyebrow">Role</dt><dd>{e(p["role"])}</dd></div>'
+            f'<div><dt class="eyebrow">Deliverables</dt><dd><ul>{dl}</ul></dd></div></dl>')
 
 
 def case(i, p):
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
-    head = (f'<section class="wrap hero small"><p class="eyebrow"><a href="/work/">Work</a> / {e(p["client"])}</p>'
-            f'<h1>{e(p["title"])}</h1><p class="lede">{e(p["summary"])}</p></section>')
+    head = hero(f'<a href="/work/">Work</a> / {e(p["client"])}', p["title"])
     if p["slug"] == "bite-size-advent":
         cells = []
         for n, (day, name, place) in enumerate(DOORS, 1):
             v = os.path.exists(os.path.join(ROOT, f"assets/doors/door-{n:02d}.mp4"))
             m = {"src": f"/assets/doors/door-{n:02d}.jpg", "w": 1080, "h": 1350,
                  "video": f"/assets/doors/door-{n:02d}.mp4" if v else None}
-            cells.append(f'<div class="door">{figure(m, f"{day}: {name}")}'
+            cells.append(f'<div class="door s2">{figure(m, f"{day}: {name}")}'
                          f'<p class="eyebrow">{e(day)}</p><p class="door-name">{e(name)}</p><p class="door-place">{e(place)}</p></div>')
-        gallery = (f'<section class="wrap block"><div class="rule"><h2>The doors so far</h2>'
-                   f'<span>Hover or tap a door to open it</span></div><div class="doors">{"".join(cells)}</div></section>')
+        gallery = "".join(cells)
     else:
-        ms = media(p["slug"])
-        gallery = ('<section class="wrap block"><div class="gallery">'
-                   + "".join(figure(m, f'{p["title"]}, image {k}') for k, m in enumerate(ms, 1)) + "</div></section>") if ms else ""
-    foot = (f'<section class="wrap block next"><a href="/work/{nxt["slug"]}/"><p class="eyebrow">Next project</p>'
-            f'<p class="big">{e(nxt["title"])}</p></a></section>')
-    page(f'{p["title"]} · {SITE["name"]}', head + meta(p) + gallery + foot, f'work/{p["slug"]}/index.html', p["summary"])
+        gallery = "".join(figure(m, f'{p["title"]}, image {k}', "s8" if m["w"] / m["h"] > 1.15 else "s4")
+                          for k, m in enumerate(media(p["slug"]), 1))
+    body = (head + section(meta(p), f'<p class="big s8">{e(p["summary"])}</p>', "intro")
+            + section("", gallery, "gallery")
+            + section('<p class="eyebrow">Next project</p>',
+                      f'<p class="big s8"><a class="next" href="/work/{nxt["slug"]}/">{e(nxt["title"])}</a></p>'))
+    page(f'{p["title"]} · {SITE["name"]}', body, f'work/{p["slug"]}/index.html', p["summary"])
 
 
 def about():
-    paras = "".join(f"<p>{e(t)}</p>" for t in SITE["about"])
-    exp = "".join(f'<div class="row"><p class="row-a">{e(a)}</p><p>{e(b)}</p></div>' for a, b in SITE["experience"])
-    clients = "".join(f"<li>{e(c)}</li>" for c in dict.fromkeys(p["client"] for p in PROJECTS if p["client"] != "Various brands"))
-    rec = "".join(f"<li>{e(r)}</li>" for r in SITE["recognition"])
-    cap = "".join(f"<li>{e(c)}</li>" for c in SITE["capabilities"])
-    body = f"""<section class="wrap hero small"><p class="eyebrow">{e(SITE['roles'])}</p><h1>About</h1></section>
-<section class="wrap block prose">{paras}</section>
-<section class="wrap block"><div class="rule"><h2>Experience</h2></div>{exp}</section>
-<section class="wrap block cols">
-<div><p class="eyebrow">Brands and clients</p><ul>{clients}</ul></div>
-<div><p class="eyebrow">Recognition</p><ul>{rec}</ul></div>
-<div><p class="eyebrow">Capabilities</p><ul>{cap}</ul></div>
-</section>"""
+    paras = f'<p class="big s8">{e(SITE["about"][0])}</p>' + "".join(f'<p class="prose s6">{e(t)}</p>' for t in SITE["about"][1:])
+    exp = "".join(f'<div class="row s8 grid sub"><p class="row-a">{e(a)}</p><p class="row-b">{e(b)}</p></div>' for a, b in SITE["experience"])
+    li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
+    clients = li(dict.fromkeys(p["client"] for p in PROJECTS if p["client"] != "Various brands"))
+    body = (hero(e(SITE["roles"]), "About") + section("<h2>Remy Holwick</h2>", paras)
+            + section("<h2>Experience</h2>", exp)
+            + section("<h2>Brands and clients</h2>", f'<ul class="list s4">{clients}</ul>')
+            + section("<h2>Recognition</h2>", f'<ul class="list s8">{li(SITE["recognition"])}</ul>')
+            + section("<h2>Capabilities</h2>", f'<ul class="list s4">{li(SITE["capabilities"])}</ul>'))
     page(f"About · {SITE['name']}", body, "about/index.html")
 
 
 def contact():
-    mail = f'<p class="big"><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>' if SITE["email"] else ""
-    body = f"""<section class="wrap hero"><p class="eyebrow">Contact</p><h1>Let's work together.</h1>
-<p class="lede">Open to creative director roles, freelance direction, and brand and campaign projects.</p>{mail}
-<p class="links"><a href="{SITE['linkedin']}">LinkedIn</a><a href="{SITE['instagram']}">Instagram</a></p></section>"""
+    mail = f'<p class="big s8"><a class="next" href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>' if SITE["email"] else ""
+    links = f'<p class="s8 links"><a class="more" href="{SITE["linkedin"]}">LinkedIn</a><a class="more" href="{SITE["instagram"]}">Instagram</a></p>'
+    body = (hero("Contact", "Let's work together.")
+            + section("<h2>Get in touch</h2>", '<p class="big s8">Open to creative director roles, freelance direction, and brand and campaign projects.</p>' + mail + links))
     page(f"Contact · {SITE['name']}", body, "contact/index.html")
 
 
