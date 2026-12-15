@@ -104,8 +104,10 @@ h1,h3,.big,.mark,.foot-line,.row-a,.list li,.door-name{font-weight:300}
  box-shadow:0 1px 2px rgba(33,26,32,.10),0 12px 32px rgba(33,26,32,.14);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
 .fan-page img{display:block;width:100%;height:auto}
 .fan-page:hover,.fan-page:focus-visible{transform:var(--t) translateY(-7%);z-index:40}
+.fan-page:not(.on):hover{animation:fan-twitch .42s ease-out}
+@keyframes fan-twitch{0%{transform:var(--t)}25%{transform:var(--t) translateY(-7%) rotate(-1.6deg)}50%{transform:var(--t) translateY(-7%) rotate(1.3deg)}75%{transform:var(--t) translateY(-7%) rotate(-.6deg)}100%{transform:var(--t) translateY(-7%)}}
 .fan-page.on{transform:translate(-50%,-50%) scale(1.65);z-index:50;box-shadow:0 2px 4px rgba(33,26,32,.12),0 32px 72px rgba(33,26,32,.24)}
 .fan-page:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .fan-note{margin-top:var(--s2,16px);color:var(--mute)}
 @media(max-width:640px){.fan{aspect-ratio:4/3}.fan-page{width:50%}.fan-page.on{transform:translate(-50%,-50%) scale(1.8)}}
-@media(prefers-reduced-motion:reduce){.fan-page{transition:none}}
+@media(prefers-reduced-motion:reduce){.fan-page{transition:none}.fan-page:not(.on):hover{animation:none}}
