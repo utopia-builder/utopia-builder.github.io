@@ -1,6 +1,6 @@
 /* One 12-column grid, 24px gutters, spacing in multiples of 8. Label in columns 1-4, content in 5-12. */
 :root{--paper:#FAFAFA;--ink:#211A20;--mute:#6F666D;--line:#DCD7DB;--tint:#F0EEEF;
---serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,-apple-system,sans-serif;
+--serif:"acumin-pro","Helvetica Neue",Arial,sans-serif;--sans:"acumin-pro","Helvetica Neue",Arial,sans-serif;
 --gutter:24px;--margin:clamp(24px,6vw,96px);--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px;--s12:96px;--s20:160px;--s28:224px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -25,7 +25,7 @@ ul{padding:0;list-style:none}
 .more{display:inline-block;font-size:13px;letter-spacing:.04em;padding-bottom:4px}
 .hero{padding-top:var(--s20);padding-bottom:var(--s20);row-gap:var(--s4)}
 .hero>.eyebrow{grid-column:1/span 4}
-.hero>h1{grid-column:5/-1;font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,96px);line-height:1;letter-spacing:-.01em;text-wrap:balance}
+.hero>h1{grid-column:5/-1;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.8vw,80px);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
 .hero>.lede{grid-column:5/span 5;font-size:18px;line-height:32px;color:var(--mute);margin-top:var(--s4)}
 .reel{row-gap:var(--gutter)}
 .reel>figure{grid-column:span 2}
@@ -86,3 +86,8 @@ h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:32px;marg
  .tile.wide .tile-media{aspect-ratio:4/5}
 }
 @media (prefers-reduced-motion:reduce){.tile-media img,.tile-media video{transition:none}}
+
+/* Acumin Pro: light for display sizes, regular for text */
+h1,h3,.big,.mark,.foot-line,.row-a,.list li,.door-name{font-weight:300}
+.big,h3,.row-a,.list li,.door-name,.mark,.foot-line{letter-spacing:-.01em}
+.eyebrow,.label h2{font-weight:500}
