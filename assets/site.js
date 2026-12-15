@@ -17,3 +17,18 @@
     });
   }
 })();
+
+// Fanned brand-guide pages: tap or click a page to bring it forward; again, or outside, to put it back.
+(function () {
+  document.querySelectorAll('.fan').forEach(function (fan) {
+    var pages = fan.querySelectorAll('.fan-page');
+    function set(el) { pages.forEach(function (p) { var on = p === el && !p.classList.contains('on'); p.classList.toggle('on', on); p.setAttribute('aria-pressed', on); }); }
+    fan.addEventListener('click', function (ev) { set(ev.target.closest('.fan-page')); });
+    fan.addEventListener('keydown', function (ev) {
+      var i = Array.prototype.indexOf.call(pages, document.activeElement);
+      if (ev.key === 'Escape') { set(null); }
+      if (i > -1 && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft')) { var n = pages[i + (ev.key === 'ArrowRight' ? 1 : -1)]; if (n) { n.focus(); ev.preventDefault(); } }
+    });
+    document.addEventListener('click', function (ev) { if (!fan.contains(ev.target)) { set(null); } });
+  });
+})();

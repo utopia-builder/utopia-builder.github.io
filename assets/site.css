@@ -91,3 +91,21 @@ h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:32px;marg
 h1,h3,.big,.mark,.foot-line,.row-a,.list li,.door-name{font-weight:300}
 .big,h3,.row-a,.list li,.door-name,.mark,.foot-line{letter-spacing:-.01em}
 .eyebrow,.label h2{font-weight:500}
+
+/* case-study galleries: 4:5 verticals in pairs, horizontals across both columns uncropped */
+.gallery .tall{aspect-ratio:4/5;overflow:hidden}
+.gallery .tall img,.gallery .tall video{width:100%;height:100%;object-fit:cover}
+.gallery .wide img,.gallery .wide video{width:100%;height:auto}
+
+/* fanned brand-guide pages */
+.fan{position:relative;aspect-ratio:16/10;background:var(--tint);overflow:hidden;--o:calc(var(--i) - (var(--n) - 1) / 2)}
+.fan-page{--o:calc(var(--i) - (var(--n) - 1) / 2);--t:translate(-50%,-50%) translateX(calc(var(--o) * 14%)) translateY(calc(var(--o) * var(--o) * 1.4%)) rotate(calc(var(--o) * 3.5deg));
+ position:absolute;left:50%;top:50%;width:42%;padding:0;border:0;background:none;cursor:pointer;transform:var(--t);z-index:calc(var(--i) + 1);
+ box-shadow:0 1px 2px rgba(33,26,32,.10),0 12px 32px rgba(33,26,32,.14);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.fan-page img{display:block;width:100%;height:auto}
+.fan-page:hover,.fan-page:focus-visible{transform:var(--t) translateY(-7%);z-index:40}
+.fan-page.on{transform:translate(-50%,-50%) scale(1.65);z-index:50;box-shadow:0 2px 4px rgba(33,26,32,.12),0 32px 72px rgba(33,26,32,.24)}
+.fan-page:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.fan-note{margin-top:var(--s2,16px);color:var(--mute)}
+@media(max-width:640px){.fan{aspect-ratio:4/3}.fan-page{width:50%}.fan-page.on{transform:translate(-50%,-50%) scale(1.8)}}
+@media(prefers-reduced-motion:reduce){.fan-page{transition:none}}

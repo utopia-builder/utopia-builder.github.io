@@ -139,6 +139,21 @@ def meta(p):
             f'<div><dt class="eyebrow">Deliverables</dt><dd><ul>{dl}</ul></dd></div></dl>')
 
 
+def fan(p):
+    """Brand-guide pages fanned out; a page comes forward on hover, focus or tap."""
+    d = os.path.join(ROOT, "assets/work", p["slug"], "fan")
+    if not os.path.isdir(d):
+        return ""
+    fs = sorted(x for x in os.listdir(d) if x.endswith(".jpg"))
+    pages = []
+    for k, x in enumerate(fs):
+        w, h = jpeg_size(os.path.join(d, x))
+        pages.append(f'<button type="button" class="fan-page" style="--i:{k}" aria-label="{e(p["client"])} brand guide, page {k + 1} of {len(fs)}">'
+                     f'<img src="/assets/work/{p["slug"]}/fan/{x}" alt="" width="{w}" height="{h}" loading="lazy"></button>')
+    return (f'<div class="fan-block s8"><div class="fan" style="--n:{len(fs)}">{"".join(pages)}</div>'
+            f'<p class="eyebrow fan-note">Brand guide · select a page to bring it forward</p></div>')
+
+
 def case(i, p):
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
     head = hero(f'<a href="/work/">Work</a> / {e(p["client"])}', p["title"])
@@ -152,8 +167,23 @@ def case(i, p):
                          f'<p class="eyebrow">{e(day)}</p><p class="door-name">{e(name)}</p><p class="door-place">{e(place)}</p></div>')
         gallery = "".join(cells)
     else:
-        gallery = "".join(figure(m, f'{p["title"]}, image {k}', "s8" if m["w"] / m["h"] > 1.15 else "s4")
-                          for k, m in enumerate(media(p["slug"]), 1))
+        # two kinds only: verticals cropped to 4:5 in pairs, horizontals full width at natural height
+        ms = media(p["slug"])
+        hs = [m for m in ms if m["w"] / m["h"] > 1.15]
+        vs = [m for m in ms if m["w"] / m["h"] <= 1.15]
+        seq = []
+        while hs or vs:
+            if hs:
+                seq.append((hs.pop(0), "s8 wide"))
+            for _ in range(2):
+                if vs:
+                    seq.append((vs.pop(0), "s4 tall"))
+        parts = [figure(m, f'{p["title"]}, image {k}', c) for k, (m, c) in enumerate(seq, 1)]
+        f = fan(p)
+        if f:  # after the opening image group, so the guide sits high on the page
+            at = next((k for k, (m, c) in enumerate(seq) if k and "wide" in c), len(parts))
+            parts.insert(at, f)
+        gallery = "".join(parts)
     body = (head + section(meta(p), f'<p class="big s8">{e(p["summary"])}</p>', "intro")
             + section("", gallery, "gallery")
             + section('<p class="eyebrow">Next project</p>',
