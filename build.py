@@ -176,6 +176,17 @@ def case(i, p):
         hs = [m for m in ms if m["w"] / m["h"] > 1.15]
         vs = [m for m in ms if m["w"] / m["h"] <= 1.15]
         seq = []
+        order_file = os.path.join(ROOT, "assets/work", p["slug"], "order.txt")
+        fan_at = None
+        if os.path.exists(order_file):  # a hand-set running order: file names, and "fan" where the guide goes
+            by = {m["src"].rsplit("/", 1)[1]: m for m in ms}
+            for line in open(order_file).read().split():
+                if line == "fan":
+                    fan_at = len(seq)
+                elif line in by:
+                    m = by[line]
+                    seq.append((m, "s8 wide" if m["w"] / m["h"] > 1.15 else "s4 tall"))
+            hs, vs = [], []
         while hs or vs:
             if hs:
                 seq.append((hs.pop(0), "s8 wide"))
@@ -185,7 +196,7 @@ def case(i, p):
         parts = [figure(m, f'{p["title"]}, image {k}', c) for k, (m, c) in enumerate(seq, 1)]
         f = fan(p)
         if f:  # after the opening image group, so the guide sits high on the page
-            at = next((k for k, (m, c) in enumerate(seq) if k and "wide" in c), len(parts))
+            at = fan_at if fan_at is not None else next((k for k, (m, c) in enumerate(seq) if k and "wide" in c), len(parts))
             parts.insert(at, f)
         gallery = "".join(parts)
     body = (head + section(meta(p), f'<p class="big s8">{e(p["summary"])}</p>', "intro")
