@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" width="1600" height="640" role="img" aria-label="The Love Eats asterisk, spinning">
 <style>@keyframes s{to{transform:rotate(360deg)}}.a{animation:s 6s linear infinite;transform-origin:0 0;transform-box:view-box}@media(prefers-reduced-motion:reduce){.a{animation:none}}</style>
 <rect width="1600" height="640" fill="#F4EDE7"/>
-<g transform="translate(800.0 320.0)"><g class="a"><path fill="#0A326E" transform="scale(0.84896 -0.84896) translate(-300.00 -546.76)" d="M442 424 400 482 321 537H420L488 560L462 641L393 619L312 559L343 652V724H257V652L288 559L207 619L138 641L112 560L180 537H279L200 482L157 424L228 373L270 432L300 527L330 432L372 373Z"/></g></g>
+<g transform="translate(800.0 320.0)"><g class="a"><path fill="#0A326E" transform="scale(0.85722 -0.85722) translate(-223.00 -547.44)" d="M183 652 214 556 128 617 61 639 37 563 103 541H208L125 481L83 424L149 378L190 435L223 535L256 435L297 378L362 424L321 481L238 541H342L409 563L385 639L318 617L232 556L263 652V723H183Z"/></g></g>
 </svg>
