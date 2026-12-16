@@ -138,3 +138,11 @@ figure.cut{background:none}
 .phone-screen{border-radius:clamp(18px,2.7vw,37px);overflow:hidden;padding-top:clamp(30px,3.6vw,46px)}
 .phone .scroll-view{aspect-ratio:9/18;background:transparent}
 @media(max-width:700px){.phone{flex-basis:46%;padding:6px}.phone>i{top:13px}}
+
+.laptop-panel{background:var(--tint);padding:clamp(24px,6vw,96px) 0 clamp(28px,6.5vw,104px)}
+.laptop{width:74%;margin:0 auto}
+.laptop-lid{background:#17131a;padding:1.7% 1.7% 2%;border-radius:clamp(8px,1.5vw,22px) clamp(8px,1.5vw,22px) 0 0}
+.laptop-lid .site-bar{border-radius:3px 3px 0 0}
+.laptop-base{position:relative;height:clamp(7px,1.25vw,18px);margin:0 -9%;background:linear-gradient(#d9d5d9,#b3adb4 60%,#8f8891);border-radius:0 0 clamp(8px,1.6vw,24px) clamp(8px,1.6vw,24px);box-shadow:0 30px 40px -28px rgba(33,26,32,.5)}
+.laptop-base::before{content:"";position:absolute;left:50%;top:0;width:15%;height:42%;transform:translateX(-50%);background:#a39ca4;border-radius:0 0 8px 8px}
+@media(max-width:700px){.laptop{width:80%}}

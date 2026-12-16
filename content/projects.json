@@ -120,27 +120,6 @@
   ]
  },
  {
-  "slug": "for-the-boys",
-  "title": "Skincare is For the Boys",
-  "client": "For the Boys",
-  "year": "2021",
-  "role": "Creative direction, New Familiar Creative",
-  "tags": [
-   "Brand from scratch",
-   "Packaging",
-   "Web"
-  ],
-  "summary": "A skincare brand for Gen Z, built from the ground up and drawn from skate culture. Pimple-patch tins become stash boxes once they're empty.",
-  "deliverables": [
-   "Brand strategy",
-   "Logos and style guide",
-   "Product and package design",
-   "Brand voice and copy",
-   "Campaign photo, GIF and video",
-   "Shopify site"
-  ]
- },
- {
   "slug": "alasalwa",
   "title": "ALASALWA",
   "client": "ALASALWA",
@@ -199,44 +178,6 @@
   ]
  },
  {
-  "slug": "yana-sleep",
-  "title": "YANA Sleep",
-  "client": "YANA Sleep",
-  "year": "2021",
-  "role": "Creative direction, New Familiar Creative",
-  "tags": [
-   "Branding",
-   "Web",
-   "Packaging"
-  ],
-  "summary": "A 2021 brand update for a body pillow brand: a new palette, type and icon system, carried into the website design and packaging.",
-  "deliverables": [
-   "Brand update and brand book",
-   "Website design",
-   "Packaging design",
-   "Cinemagraph"
-  ]
- },
- {
-  "slug": "recoop",
-  "title": "Recoop",
-  "client": "Recoop",
-  "year": "2021",
-  "role": "Creative direction, New Familiar Creative",
-  "tags": [
-   "Web",
-   "Photography",
-   "Motion"
-  ],
-  "summary": "A Shopify redesign for a vitamin brand, with an interactive ingredient map and integrated subscriptions, plus new photography, copy and animated ad creative.",
-  "deliverables": [
-   "Shopify redesign",
-   "Photoshoot creative direction",
-   "Copy update",
-   "Animated ad creative"
-  ]
- },
- {
   "slug": "other-peoples-children",
   "title": "Talent to the FRONT",
   "client": "Other People's Children",
@@ -265,6 +206,46 @@
    "Photography",
    "Styling",
    "Creative direction"
+  ]
+ },
+ {
+  "slug": "recoop",
+  "title": "Recoop",
+  "client": "Recoop",
+  "year": "2021",
+  "role": "Creative direction, New Familiar Creative",
+  "tags": [
+   "Web",
+   "Photography",
+   "Motion"
+  ],
+  "summary": "A Shopify redesign for a vitamin brand, with an interactive ingredient map and integrated subscriptions, plus new photography, copy and animated ad creative.",
+  "deliverables": [
+   "Shopify redesign",
+   "Photoshoot creative direction",
+   "Copy update",
+   "Animated ad creative"
+  ]
+ },
+ {
+  "slug": "for-the-boys",
+  "title": "Skincare is For the Boys",
+  "client": "For the Boys",
+  "year": "2021",
+  "role": "Creative direction, New Familiar Creative",
+  "tags": [
+   "Brand from scratch",
+   "Packaging",
+   "Web"
+  ],
+  "summary": "A skincare brand for Gen Z, built from the ground up and drawn from skate culture. Pimple-patch tins become stash boxes once they're empty.",
+  "deliverables": [
+   "Brand strategy",
+   "Logos and style guide",
+   "Product and package design",
+   "Brand voice and copy",
+   "Campaign photo, GIF and video",
+   "Shopify site"
   ]
  }
 ]

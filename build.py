@@ -179,16 +179,24 @@ def site_block(p):
                 f'style="--d:{max(18, round(h / w * 9))}s"></div>')
 
     out = []
+
+    def laptop(name, kind, url):
+        return (f'<div class="site s8"><div class="laptop-panel"><div class="laptop"><div class="laptop-lid">'
+                f'<div class="site-bar"><i></i><i></i><i></i><span>{e(info["label"])}</span></div>'
+                f'{scroller(name, info["label"] + " " + kind.lower())}</div><div class="laptop-base"></div></div></div>'
+                f'<p class="eyebrow fan-note">{kind} · <a href="{e(url)}" rel="noopener">{e(info["label"])} ↗</a></p></div>')
+
     if os.path.exists(os.path.join(d, "home.jpg")):
-        out.append(f'<div class="site s8"><div class="site-frame"><div class="site-bar"><i></i><i></i><i></i><span>{e(info["label"])}</span></div>'
-                   f'{scroller("home.jpg", info["label"] + " home page")}</div>'
-                   f'<p class="eyebrow fan-note">Website · <a href="{e(info["url"])}" rel="noopener">{e(info["label"])} ↗</a></p></div>')
+        out.append(laptop("home.jpg", "Website", info["url"]))
     if os.path.exists(os.path.join(d, "pdp.jpg")):
-        out.append(f'<div class="site s8"><div class="site-frame"><div class="site-bar"><i></i><i></i><i></i><span>{e(info["label"])}</span></div>'
-                   f'{scroller("pdp.jpg", info["label"] + " product page")}</div>'
-                   f'<p class="eyebrow fan-note">Product page · <a href="{e(info.get("pdp_url", info["url"]))}" rel="noopener">{e(info["label"])} ↗</a></p></div>')
+        out.append(laptop("pdp.jpg", "Product page", info.get("pdp_url", info["url"])))
+    # brand elements pulled out of the site, on flat grounds: wide ones full width, the rest in pairs
+    for f in sorted(f for f in os.listdir(d) if re.match(r"el-.*\.(jpg|png|svg)$", f)):
+        w, h = jpeg_size(os.path.join(d, f))
+        out.append(figure({"src": base + f, "w": w, "h": h, "video": None}, info["label"] + " brand element",
+                          "s8 wide" if w / h > 1.15 else "s4 tall"))
     phones = sorted((f for f in os.listdir(d) if re.match(r"mobile-[a-z]+\.jpg$", f)), key=lambda f: (f != "mobile-home.jpg", f))
-    if phones:
+    if phones and info.get("phones"):  # phone mockups are kept but switched off in site.json
         out.append('<div class="site-phones s8"><div class="phone-row">'
                    + "".join(f'<div class="phone"><i></i><div class="phone-screen" style="background:{e(info.get("phone_bg", "#fff"))}">{scroller(f, info["label"] + " on a phone")}</div></div>' for f in phones)
                    + f'</div><p class="eyebrow fan-note">Mobile · {e(info["label"])}</p></div>')
@@ -244,7 +252,7 @@ def case(i, p):
             parts.insert(at, f)
         sb = site_block(p)
         if sb:  # the website sits straight after the brand guide, or after the opening images
-            at = (parts.index(f) + 1) if f else min(3, len(parts))
+            at = 0 if json.load(open(os.path.join(ROOT, "assets/work", p["slug"], "site/site.json"))).get("lead") else (parts.index(f) + 1) if f else min(3, len(parts))
             parts[at:at] = sb
         gallery = "".join(parts)
     body = (head + section(meta(p), f'<p class="big s8">{e(p["summary"])}</p>', "intro")
