@@ -111,3 +111,15 @@ h1,h3,.big,.mark,.foot-line,.row-a,.list li,.door-name{font-weight:300}
 .fan-note{margin-top:var(--s2,16px);color:var(--mute)}
 @media(max-width:640px){.fan{aspect-ratio:4/3}.fan-page{width:50%}.fan-page.on{transform:translate(-50%,-50%) scale(1.8)}}
 @media(prefers-reduced-motion:reduce){.fan-page{transition:none}.fan-page:not(.on):hover{animation:none}}
+
+/* website captures: a slow scroll inside a browser frame, and phone screens */
+.site-frame{border:1px solid var(--line);background:var(--paper)}
+.site-bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-bottom:1px solid var(--line);color:var(--mute);font-size:12px}
+.site-bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.site-bar span{margin-left:12px;letter-spacing:.02em}
+.scroll-view{container-type:size;overflow:hidden;aspect-ratio:16/10;background:var(--tint)}
+.site-phone .scroll-view{aspect-ratio:4/5;border:1px solid var(--line)}
+.scroll-view img{display:block;width:100%;height:auto;animation:site-scroll var(--d,30s) ease-in-out infinite alternate}
+.scroll-view:hover img{animation-play-state:paused}
+@keyframes site-scroll{0%,6%{transform:translateY(0)}94%,100%{transform:translateY(calc(-100% + 100cqh))}}
+@media(prefers-reduced-motion:reduce){.scroll-view img{animation:none}}

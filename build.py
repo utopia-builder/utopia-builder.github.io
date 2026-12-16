@@ -12,6 +12,8 @@ e = html.escape
 def jpeg_size(path):
     with open(path, "rb") as f:
         data = f.read()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":  # PNG, used for cut-outs with a transparent background
+        return struct.unpack(">II", data[16:24])
     i = 2
     while i < len(data):
         if data[i] != 0xFF:
@@ -30,7 +32,7 @@ def media(slug):
     d = os.path.join(ROOT, "assets/work", slug)
     if not os.path.isdir(d):
         return []
-    names = sorted(n for n in os.listdir(d) if re.match(r"^\d+.*\.jpg$", n))
+    names = sorted(n for n in os.listdir(d) if re.match(r"^\d+.*\.(jpg|png)$", n))
     out = []
     for n in names:
         w, h = jpeg_size(os.path.join(d, n))
@@ -158,6 +160,30 @@ def fan(p):
             f'<p class="eyebrow fan-note">Brand guide · select a page to bring it forward</p></div>')
 
 
+def site_block(p):
+    """Website captures: the home page scrolling slowly in a browser frame, then two phone screens."""
+    d = os.path.join(ROOT, "assets/work", p["slug"], "site")
+    if not os.path.isdir(d):
+        return []
+    info = json.load(open(os.path.join(d, "site.json")))
+    base = f'/assets/work/{p["slug"]}/site/'
+
+    def scroller(name, alt):
+        w, h = jpeg_size(os.path.join(d, name))
+        return (f'<div class="scroll-view"><img src="{base}{name}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" '
+                f'style="--d:{max(18, round(h / w * 9))}s"></div>')
+
+    out = []
+    if os.path.exists(os.path.join(d, "home.jpg")):
+        out.append(f'<div class="site s8"><div class="site-frame"><div class="site-bar"><i></i><i></i><i></i><span>{e(info["label"])}</span></div>'
+                   f'{scroller("home.jpg", info["label"] + " home page")}</div>'
+                   f'<p class="eyebrow fan-note">Website · <a href="{e(info["url"])}" rel="noopener">{e(info["label"])} ↗</a></p></div>')
+    for name, alt in (("mobile-home.jpg", "home page on a phone"), ("mobile-pdp.jpg", "product page on a phone")):
+        if os.path.exists(os.path.join(d, name)):
+            out.append(f'<div class="site-phone s4">{scroller(name, info["label"] + " " + alt)}</div>')
+    return out
+
+
 def case(i, p):
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
     head = hero(f'<a href="/work/">Work</a> / {e(p["client"])}', p["title"])
@@ -198,6 +224,10 @@ def case(i, p):
         if f:  # after the opening image group, so the guide sits high on the page
             at = fan_at if fan_at is not None else next((k for k, (m, c) in enumerate(seq) if k and "wide" in c), len(parts))
             parts.insert(at, f)
+        sb = site_block(p)
+        if sb:  # the website sits straight after the brand guide, or after the opening images
+            at = (parts.index(f) + 1) if f else min(3, len(parts))
+            parts[at:at] = sb
         gallery = "".join(parts)
     body = (head + section(meta(p), f'<p class="big s8">{e(p["summary"])}</p>', "intro")
             + section("", gallery, "gallery")
