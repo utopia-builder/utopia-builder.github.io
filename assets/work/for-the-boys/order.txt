@@ -8,8 +8,3 @@ fan
 09.jpg
 12.jpg
 19.jpg
-04.jpg
-16.jpg
-18.jpg
-24.jpg
-25.jpg

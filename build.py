@@ -212,7 +212,9 @@ def case(i, p):
                 elif line in by:
                     m = by[line]
                     seq.append((m, "s8 wide" if m["w"] / m["h"] > 1.15 else "s4 tall"))
-            hs, vs = [], []
+            used = {id(m) for m, c in seq}  # anything not named in the file follows, in the usual rhythm
+            hs = [m for m in hs if id(m) not in used]
+            vs = [m for m in vs if id(m) not in used]
         while hs or vs:
             if hs:
                 seq.append((hs.pop(0), "s8 wide"))
