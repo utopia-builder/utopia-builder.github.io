@@ -123,3 +123,7 @@ h1,h3,.big,.mark,.foot-line,.row-a,.list li,.door-name{font-weight:300}
 .scroll-view:hover img{animation-play-state:paused}
 @keyframes site-scroll{0%,6%{transform:translateY(0)}94%,100%{transform:translateY(calc(-100% + 100cqh))}}
 @media(prefers-reduced-motion:reduce){.scroll-view img{animation:none}}
+
+.email-row{display:flex;justify-content:center;gap:var(--gut,24px);background:var(--tint);padding:clamp(24px,5vw,72px)}
+.email-row .scroll-view{flex:0 1 44%;aspect-ratio:4/5;background:#fff;box-shadow:0 1px 0 var(--line),0 24px 48px -32px rgba(33,26,32,.35)}
+@media(max-width:700px){.email-row .scroll-view{flex-basis:78%}}

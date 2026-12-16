@@ -181,6 +181,11 @@ def site_block(p):
     for name, alt in (("mobile-home.jpg", "home page on a phone"), ("mobile-pdp.jpg", "product page on a phone")):
         if os.path.exists(os.path.join(d, name)):
             out.append(f'<div class="site-phone s4">{scroller(name, info["label"] + " " + alt)}</div>')
+    mails = sorted(f for f in os.listdir(d) if re.match(r"email-\d+\.jpg$", f))
+    if mails:
+        out.append('<div class="site-email s8"><div class="email-row">'
+                   + "".join(scroller(f, p["client"] + " email") for f in mails)
+                   + f'</div><p class="eyebrow fan-note">Email design · {e(p["client"])}</p></div>')
     return out
 
 
