@@ -53,7 +53,9 @@ def figure(m, alt, cls=""):
                  f'width="{m["w"]}" height="{m["h"]}"><source src="{m["video"]}" type="video/mp4"></video>')
     else:
         inner = f'<img src="{m["src"]}" alt="{e(alt)}" width="{m["w"]}" height="{m["h"]}" loading="lazy">'
-    return f'<figure class="{cls}">{inner}</figure>'
+    if m["src"].endswith(".png"):
+        cls += " cut"
+    return f'<figure class="{cls.strip()}">{inner}</figure>'
 
 
 def cover(p):
@@ -178,6 +180,10 @@ def site_block(p):
         out.append(f'<div class="site s8"><div class="site-frame"><div class="site-bar"><i></i><i></i><i></i><span>{e(info["label"])}</span></div>'
                    f'{scroller("home.jpg", info["label"] + " home page")}</div>'
                    f'<p class="eyebrow fan-note">Website · <a href="{e(info["url"])}" rel="noopener">{e(info["label"])} ↗</a></p></div>')
+    if os.path.exists(os.path.join(d, "pdp.jpg")):
+        out.append(f'<div class="site s8"><div class="site-frame"><div class="site-bar"><i></i><i></i><i></i><span>{e(info["label"])}</span></div>'
+                   f'{scroller("pdp.jpg", info["label"] + " product page")}</div>'
+                   f'<p class="eyebrow fan-note">Product page · <a href="{e(info.get("pdp_url", info["url"]))}" rel="noopener">{e(info["label"])} ↗</a></p></div>')
     for name, alt in (("mobile-home.jpg", "home page on a phone"), ("mobile-pdp.jpg", "product page on a phone")):
         if os.path.exists(os.path.join(d, name)):
             out.append(f'<div class="site-phone s4">{scroller(name, info["label"] + " " + alt)}</div>')
