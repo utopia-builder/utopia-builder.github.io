@@ -12,6 +12,9 @@ e = html.escape
 def jpeg_size(path):
     with open(path, "rb") as f:
         data = f.read()
+    if path.endswith(".svg"):  # animated vector tiles: size comes from the width and height attributes
+        m = re.search(rb'width="(\d+)" height="(\d+)"', data)
+        return (int(m.group(1)), int(m.group(2))) if m else (8, 5)
     if data[:8] == b"\x89PNG\r\n\x1a\n":  # PNG, used for cut-outs with a transparent background
         return struct.unpack(">II", data[16:24])
     i = 2
@@ -32,7 +35,7 @@ def media(slug):
     d = os.path.join(ROOT, "assets/work", slug)
     if not os.path.isdir(d):
         return []
-    names = sorted(n for n in os.listdir(d) if re.match(r"^\d+.*\.(jpg|png)$", n))
+    names = sorted(n for n in os.listdir(d) if re.match(r"^\d+.*\.(jpg|png|svg)$", n))
     out = []
     for n in names:
         w, h = jpeg_size(os.path.join(d, n))
