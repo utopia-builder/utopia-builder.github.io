@@ -184,9 +184,11 @@ def site_block(p):
         out.append(f'<div class="site s8"><div class="site-frame"><div class="site-bar"><i></i><i></i><i></i><span>{e(info["label"])}</span></div>'
                    f'{scroller("pdp.jpg", info["label"] + " product page")}</div>'
                    f'<p class="eyebrow fan-note">Product page · <a href="{e(info.get("pdp_url", info["url"]))}" rel="noopener">{e(info["label"])} ↗</a></p></div>')
-    for name, alt in (("mobile-home.jpg", "home page on a phone"), ("mobile-pdp.jpg", "product page on a phone")):
-        if os.path.exists(os.path.join(d, name)):
-            out.append(f'<div class="site-phone s4">{scroller(name, info["label"] + " " + alt)}</div>')
+    phones = sorted((f for f in os.listdir(d) if re.match(r"mobile-[a-z]+\.jpg$", f)), key=lambda f: (f != "mobile-home.jpg", f))
+    if phones:
+        out.append('<div class="site-phones s8"><div class="phone-row">'
+                   + "".join(f'<div class="phone"><i></i><div class="phone-screen" style="background:{e(info.get("phone_bg", "#fff"))}">{scroller(f, info["label"] + " on a phone")}</div></div>' for f in phones)
+                   + f'</div><p class="eyebrow fan-note">Mobile · {e(info["label"])}</p></div>')
     mails = sorted(f for f in os.listdir(d) if re.match(r"email-\d+\.jpg$", f))
     if mails:
         out.append('<div class="site-email s8"><div class="email-row">'

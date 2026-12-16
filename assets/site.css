@@ -130,3 +130,11 @@ h1,h3,.big,.mark,.foot-line,.row-a,.list li,.door-name{font-weight:300}
 
 figure.cut{background:none}
 .gallery .tall.cut img{object-fit:contain}
+
+.phone-row{display:flex;justify-content:center;align-items:flex-start;gap:clamp(20px,6%,72px);background:var(--tint);padding:clamp(28px,6vw,88px) clamp(16px,4vw,48px)}
+.phone{position:relative;flex:0 1 31%;max-width:320px;padding:2.6%;background:var(--ink);border-radius:13% / 6.2%;box-shadow:0 40px 60px -40px rgba(33,26,32,.55)}
+.phone{padding:9px;border-radius:clamp(26px,3.4vw,46px)}
+.phone>i{position:absolute;z-index:2;top:19px;left:50%;width:27%;height:clamp(12px,1.5vw,20px);transform:translateX(-50%);background:var(--ink);border-radius:99px}
+.phone-screen{border-radius:clamp(18px,2.7vw,37px);overflow:hidden;padding-top:clamp(30px,3.6vw,46px)}
+.phone .scroll-view{aspect-ratio:9/18;background:transparent}
+@media(max-width:700px){.phone{flex-basis:46%;padding:6px}.phone>i{top:13px}}
