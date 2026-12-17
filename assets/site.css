@@ -293,3 +293,4 @@ p.eyebrow,.eyebrow{font-size:11px;line-height:16px}
 @media (max-width:700px){.top>nav{flex-wrap:nowrap;gap:20px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:24px}.top>nav::-webkit-scrollbar{display:none}}
 .top.measuring,.top.measuring *{transition:none!important}
 @media (prefers-reduced-motion:reduce){.top,.top *{transition:none!important}}
+.foot-line .foot-mail{text-transform:none;letter-spacing:.02em}

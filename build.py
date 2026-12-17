@@ -113,7 +113,7 @@ def page(title, body, path, desc=""):
 {body}
 </main>
 <footer class="foot wrap grid">
-<p class="foot-line"><a href="/contact/">Let's work together.</a></p>
+<p class="foot-line"><a class="foot-mail" href="mailto:{SITE['footer_email']}">{SITE['footer_email']}</a></p>
 <nav>{mail}<a href="{SITE['instagram']}">Instagram</a><a href="{SITE['linkedin']}">LinkedIn</a></nav>
 </footer>
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
