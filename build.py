@@ -7,6 +7,7 @@ SITE = json.load(open(os.path.join(ROOT, "content/site.json"), encoding="utf-8")
 PROJECTS = json.load(open(os.path.join(ROOT, "content/projects.json"), encoding="utf-8"))
 DOORS = json.load(open(os.path.join(ROOT, "content/doors.json"), encoding="utf-8"))
 e = html.escape
+NAV = (("/marks/", "Text and Marks"), ("/web/", "Web and motion"), ("/work/", "360 case studies"), ("/about/", "About"), ("/contact/", "Contact"))
 
 
 def jpeg_size(path):
@@ -86,7 +87,7 @@ def section(label, content, cls=""):
 
 
 def page(title, body, path, desc=""):
-    nav = "".join(f'<a href="{h}">{t}</a>' for h, t in (("/work/", "Work"), ("/about/", "About"), ("/contact/", "Contact")))
+    nav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
     mail = f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>' if SITE["email"] else ""
     doc = f"""<!doctype html>
 <html lang="en">
@@ -130,7 +131,7 @@ def home():
     tiles = "".join(tile(p, "s8 wide" if i == 0 else "s4") for i, p in enumerate(feat))
     body = (hero(e(SITE["roles"]), SITE["statement"], SITE["intro"])
             + f'<section class="wrap grid reel" aria-label="Bite Size Advent door animations">{reel}</section>'
-            + section('<h2>Selected work</h2><p><a class="more" href="/work/">All work</a></p>', tiles)
+            + section('<h2>Selected work</h2><p><a class="more" href="/work/">All case studies</a></p>', tiles)
             + section('<h2>About</h2>', f'<p class="big s8">{e(SITE["about"][0])}</p>'
                       f'<p class="s8"><a class="more" href="/about/">More about Remy</a></p>'))
     page(f"{SITE['name']} · Creative Director", body, "index.html")
@@ -138,7 +139,7 @@ def home():
 
 def work():
     tiles = "".join(tile(p, "s4") for p in PROJECTS)
-    page(f"Work · {SITE['name']}", hero("Selected projects", "Work")
+    page(f"360 case studies · {SITE['name']}", hero("Selected projects", "360 case studies")
          + f'<section class="wrap grid band index">{tiles}</section>', "work/index.html")
 
 
@@ -159,10 +160,26 @@ def fan(p):
     pages = []
     for k, x in enumerate(fs):
         w, h = jpeg_size(os.path.join(d, x))
-        pages.append(f'<button type="button" class="fan-page" style="--i:{k}" aria-label="{e(p["client"])} brand guide, page {k + 1} of {len(fs)}">'
+        pages.append(f'<button type="button" class="fan-page" style="--i:{k}" aria-label="{e(p["client"])}, page {k + 1} of {len(fs)}">'
                      f'<img src="/assets/work/{p["slug"]}/fan/{x}" alt="" width="{w}" height="{h}" loading="lazy"></button>')
-    return (f'<div class="fan-block s8"><div class="fan" style="--n:{len(fs)}">{"".join(pages)}</div>'
-            f'<p class="eyebrow fan-note">Brand guide · select a page to bring it forward</p></div>')
+    lab = os.path.join(d, "label.txt")
+    note = open(lab).read().strip() if os.path.exists(lab) else "Brand guide · select a page to bring it forward"
+    w0, h0 = jpeg_size(os.path.join(d, fs[0]))
+    land = " land" if w0 > h0 else ""  # landscape cards, such as the tarot series
+    return (f'<div class="fan-block s8"><div class="fan{land}" style="--n:{len(fs)}">{"".join(pages)}</div>'
+            f'<p class="eyebrow fan-note">{e(note)}</p></div>')
+
+
+def laptop_view(d, base, label, url, kind):
+    """A slowly scrolling page capture inside a laptop, on a tinted panel."""
+    w, h = jpeg_size(os.path.join(d, "home.jpg" if kind == "Website" else "pdp.jpg"))
+    name = "home.jpg" if kind == "Website" else "pdp.jpg"
+    view = (f'<div class="scroll-view"><img src="{base}{name}" alt="{e(label + " " + kind.lower())}" width="{w}" height="{h}" loading="lazy" '
+            f'style="--d:{max(18, round(h / w * 9))}s"></div>')
+    return (f'<div class="site s8"><div class="laptop-panel"><div class="laptop"><div class="laptop-lid">'
+            f'<div class="site-bar"><i></i><i></i><i></i><span>{e(label)}</span></div>'
+            f'{view}</div><div class="laptop-base"></div></div></div>'
+            f'<p class="eyebrow fan-note">{kind} · <a href="{e(url)}" rel="noopener">{e(label)} ↗</a></p></div>')
 
 
 def site_block(p):
@@ -210,7 +227,7 @@ def site_block(p):
 
 def case(i, p):
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
-    head = hero(f'<a href="/work/">Work</a> / {e(p["client"])}', p["title"])
+    head = hero(f'<a href="/work/">360 case studies</a> / {e(p["client"])}', p["title"])
     if p["slug"] == "bite-size-advent":
         cells = []
         for n, (day, name, place) in enumerate(DOORS, 1):
@@ -262,6 +279,50 @@ def case(i, p):
     page(f'{p["title"]} · {SITE["name"]}', body, f'work/{p["slug"]}/index.html', p["summary"])
 
 
+def marks():
+    """Text and Marks: one entry per row, black marks floated on the page ground, caption at left."""
+    rows = []
+    for m in json.load(open(os.path.join(ROOT, "content/marks.json"), encoding="utf-8")):
+        cells = []
+        pair = len(m["marks"]) > 1
+        for name, pct in m["marks"]:
+            svg = open(os.path.join(ROOT, "assets/marks", name + ".svg")).read()
+            vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
+            img = (f'<img src="/assets/marks/{name}.svg" alt="{e(m["title"])}" width="{round(vb[2])}" height="{round(vb[3])}" '
+                   f'style="--h:{pct}%">')
+            cells.append(f'<div class="plate {"s4" if pair else "s8 one"}">{img}</div>')
+        label = f'<h2>{e(m["title"])}</h2><p>{e(m["client"])}</p><p class="mutep">{e(m["what"])}</p>'
+        rows.append(section(label, "".join(cells), "markrow"))
+    page(f"Text and Marks · {SITE['name']}", hero("Lettering, logos and marks", "Text and Marks") + "".join(rows), "marks/index.html")
+
+
+def web():
+    """Web and motion: sites in laptops, then door animations and a film."""
+    W = json.load(open(os.path.join(ROOT, "content/web.json"), encoding="utf-8"))
+    rows = []
+    for s in W["sites"]:
+        d = os.path.join(ROOT, s["dir"])
+        info = json.load(open(os.path.join(d, "site.json")))
+        base = "/" + s["dir"].strip("/") + "/"
+        views = laptop_view(d, base, info["label"], info["url"], "Website")
+        more = f'<p><a class="more" href="/work/{s["case"]}/">Case study</a></p>' if s.get("case") else ""
+        rows.append(section(f'<h2>{e(s["name"])}</h2><p>{e(s["what"])}</p>{more}', views, "webrow"))
+    mo = W["motion"]
+    cells = []
+    for n in mo["doors"]:
+        day, name, place = DOORS[n - 1]
+        m = {"src": f"/assets/doors/door-{n:02d}.jpg", "w": 1080, "h": 1350, "video": f"/assets/doors/door-{n:02d}.mp4", "auto": True}
+        cells.append(f'<div class="mdoor">{figure(m, f"{day}: {name}")}<p class="eyebrow">{e(day)}</p><p class="door-name">{e(name)}</p></div>')
+    rows.append(section('<h2>The 24 Doors Of Christmas</h2><p>Love Adorned</p><p class="mutep">Door animations</p>'
+                        '<p><a class="more" href="/work/bite-size-advent/">Case study</a></p>',
+                        f'<div class="motion-doors s8">{"".join(cells)}</div>', "webrow"))
+    f = mo["film"]
+    film = figure({"src": f["src"], "w": f["w"], "h": f["h"], "video": f["video"], "controls": True}, f["what"], "s8 wide")
+    rows.append(section(f'<h2>{e(f["name"])}</h2><p>{e(f["what"])}</p><p><a class="more" href="/work/{f["case"]}/">Case study</a></p>',
+                        film, "webrow"))
+    page(f"Web and motion · {SITE['name']}", hero("Sites, animation and film", "Web and motion") + "".join(rows), "web/index.html")
+
+
 def about():
     paras = f'<p class="big s8">{e(SITE["about"][0])}</p>' + "".join(f'<p class="prose s6">{e(t)}</p>' for t in SITE["about"][1:])
     exp = "".join(f'<div class="row s8 grid sub"><p class="row-a">{e(a)}</p><p class="row-b">{e(b)}</p></div>' for a, b in SITE["experience"])
@@ -284,7 +345,7 @@ def contact():
 
 
 if __name__ == "__main__":
-    home(); work(); about(); contact()
+    home(); work(); marks(); web(); about(); contact()
     for i, p in enumerate(PROJECTS):
         case(i, p)
-    print("built", 4 + len(PROJECTS), "pages")
+    print("built", 6 + len(PROJECTS), "pages")

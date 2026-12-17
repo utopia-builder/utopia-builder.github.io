@@ -1,0 +1,11 @@
+{
+ "sites": [
+  {"name": "Baby le Bébé", "what": "Shopify site", "dir": "assets/work/baby-le-bebe/site", "case": "baby-le-bebe"},
+  {"name": "Love Eats", "what": "Shopify site", "dir": "assets/work/love-eats/site", "case": "love-eats"}
+ ],
+ "motion": {
+  "doors": [4, 5, 7],
+  "film": {"src": "/assets/work/for-the-boys/19.jpg", "video": "/assets/work/for-the-boys/19.mp4", "w": 960, "h": 654,
+           "name": "For the Boys", "what": "Rube Goldberg machine film", "case": "for-the-boys"}
+ }
+}
