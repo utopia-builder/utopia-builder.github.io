@@ -268,7 +268,7 @@ p.eyebrow,.eyebrow{font-size:11px;line-height:16px}
 @keyframes cue-breathe{0%,100%{transform:scale(.7);opacity:.3}50%{transform:scale(1.1);opacity:.85}}
 @media (prefers-reduced-motion:reduce){.scroll-cue i{animation:none;opacity:.6}}
 
-/* Previous clients: drops down from under the intro on hover (desktop) or on first scroll (touch) */
+/* LOCKED by Remy, Dec 17 01:37: clients line text. Previous clients: drops down from under the intro on hover (desktop) or on first scroll (touch) */
 .hero>.clients{grid-column:5/span 7;overflow:hidden;margin-top:var(--s2);padding-bottom:2px}
 .clients-in{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;transform:translateY(-110%);opacity:0;transition:transform 1s var(--ease),opacity .8s var(--ease)}
 .hero.show-clients .clients-in{transform:none;opacity:1}

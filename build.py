@@ -144,7 +144,7 @@ def home():
              '<p class="eyebrow">Sites · Animation · Film</p><h3>Web and motion</h3></a>'
              + "".join(tile(p, "s8 wide" if i == 0 else "s4") for i, p in enumerate(PROJECTS)))
     clients = "&nbsp;| ".join(e(c.upper()).replace(" ", "&nbsp;") for c in SITE.get("previous_clients", []))
-    drop = (f'<div class="clients"><p class="clients-in"><span class="eyebrow">Previous clients include</span>'
+    drop = (f'<div class="clients"><p class="clients-in"><span class="eyebrow">Previously</span>'
             f'<span class="clients-names">{clients}</span></p></div>') if clients else ""
     body = (hero(e(SITE["roles"]).replace(" · ", "&nbsp;· "), SITE["statement"], SITE["intro"], drop)
             + f'<section class="wrap grid reel" aria-label="Bite Size Advent door animations">{reel}</section>'
