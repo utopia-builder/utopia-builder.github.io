@@ -31,14 +31,25 @@
    5,
    7
   ],
-  "film": {
-   "src": "/assets/work/for-the-boys/19.jpg",
-   "video": "/assets/work/for-the-boys/19.mp4",
-   "w": 960,
-   "h": 654,
-   "name": "For the Boys",
-   "what": "Rube Goldberg machine film",
-   "case": "for-the-boys"
-  }
+  "films": [
+   {
+    "src": "/assets/work/sous-le-manteau/21.jpg",
+    "video": "/assets/work/sous-le-manteau/21.mp4",
+    "w": 1280,
+    "h": 720,
+    "name": "The Exquisite Moment",
+    "what": "Fragrance film, sous le manteau",
+    "case": "sous-le-manteau"
+   },
+   {
+    "src": "/assets/work/for-the-boys/19.jpg",
+    "video": "/assets/work/for-the-boys/19.mp4",
+    "w": 960,
+    "h": 654,
+    "name": "For the Boys",
+    "what": "Rube Goldberg machine film",
+    "case": "for-the-boys"
+   }
+  ]
  }
 }

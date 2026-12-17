@@ -331,11 +331,11 @@ def web():
     rows.append(section('<h2>The 24 Doors Of Christmas</h2><p>Love Adorned</p><p class="mutep">Door animations</p>'
                         '<p><a class="more" href="/work/bite-size-advent/">Case study</a></p>',
                         f'<div class="motion-doors s8">{"".join(cells)}</div>', "webrow"))
-    f = mo["film"]
-    film = figure({"src": f["src"], "w": f["w"], "h": f["h"], "video": f["video"], "controls": True}, f["what"], "s8 wide")
-    more = f'<p><a class="more" href="/work/{f["case"]}/">Case study</a></p>' if f.get("case") and any(p["slug"] == f["case"] for p in PROJECTS) else ""
-    rows.append(section(f'<h2>{e(f["name"])}</h2><p>{e(f["what"])}</p>{more}',
-                        film, "webrow"))
+    for f in mo.get("films", [mo["film"]] if "film" in mo else []):
+        film = figure({"src": f["src"], "w": f["w"], "h": f["h"], "video": f["video"], "controls": True}, f["what"], "s8 wide")
+        more = f'<p><a class="more" href="/work/{f["case"]}/">Case study</a></p>' if f.get("case") and any(p["slug"] == f["case"] for p in PROJECTS) else ""
+        rows.append(section(f'<h2>{e(f["name"])}</h2><p>{e(f["what"])}</p>{more}',
+                            film, "webrow"))
     page(f"Web and motion · {SITE['name']}", hero("Sites, animation and film", "Web and motion") + "".join(rows), "web/index.html")
 
 
