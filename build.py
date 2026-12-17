@@ -161,8 +161,8 @@ def meta(p):
     dl = "".join(f"<li>{e(d)}</li>" for d in p["deliverables"])
     return (f'<dl class="meta"><div><dt class="eyebrow">Client</dt><dd>{e(p["client"])}</dd></div>'
             f'<div><dt class="eyebrow">Year</dt><dd>{e(p["year"])}</dd></div>'
-            f'<div><dt class="eyebrow">Role</dt><dd>{e(p["role"])}</dd></div>'
-            f'<div><dt class="eyebrow">Deliverables</dt><dd><ul>{dl}</ul></dd></div></dl>')
+            + (f'<div><dt class="eyebrow">Role</dt><dd>{e(p["role"])}</dd></div>' if p.get("role") else '')
+            + f'<div><dt class="eyebrow">Deliverables</dt><dd><ul>{dl}</ul></dd></div></dl>')
 
 
 def fan(p):
@@ -311,7 +311,7 @@ def case(i, p):
             at = 0 if json.load(open(os.path.join(ROOT, "assets/work", p["slug"], "site/site.json"))).get("lead") else (parts.index(f) + 1) if f else min(3, len(parts))
             parts[at:at] = sb
         gallery = "".join(parts)
-    body = ('<div class="scroll-cue" aria-hidden="true"><i></i><span class="eyebrow">Scroll</span></div>'
+    body = ('<div class="scroll-cue" aria-hidden="true"><i></i></div>'
             + head + section(meta(p), f'<p class="prose s8">{e(p["summary"])}</p>', "intro")
             + section("", gallery, "gallery")
             + section('<p class="eyebrow">Next project</p>',

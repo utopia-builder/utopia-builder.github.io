@@ -260,13 +260,10 @@ p{font-size:14px;line-height:19px}
 .hero>.lede,.prose{font-size:14px;line-height:21px}
 .meta dd,.meta li,.row>.row-b,.markrow .label p,.webrow .label p{font-size:14px;line-height:21px}
 p.eyebrow,.eyebrow{font-size:11px;line-height:16px}
-/* Scroll cue: a hairline that draws downward, slowly, beside a mono label */
-.scroll-cue{position:fixed;left:var(--margin);bottom:28px;z-index:20;display:flex;align-items:flex-end;gap:12px;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
+/* Scroll cue: a small dot, half below the fold, breathing slowly until the reader scrolls */
+.scroll-cue{position:fixed;left:50%;bottom:0;z-index:20;width:14px;height:14px;margin-left:-7px;transform:translateY(50%);pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
+.scroll-cue i{display:block;width:100%;height:100%;border-radius:50%;background:var(--ink);animation:cue-breathe 3.6s ease-in-out infinite}
 .js.ready .scroll-cue{opacity:1;transition-delay:1.2s}
 .js.ready .scroll-cue.gone{opacity:0;transition-delay:0s}
-.scroll-cue i{position:relative;display:block;width:1px;height:56px;background:var(--line);overflow:hidden}
-.scroll-cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ink);animation:cue-draw 2.6s var(--ease) infinite}
-.scroll-cue .eyebrow{line-height:1;transform:translateY(2px)}
-@keyframes cue-draw{0%{top:-40%}70%,100%{top:100%}}
-@media (prefers-reduced-motion:reduce){.scroll-cue i::after{animation:none;top:30%}}
-.scroll-cue{left:auto;right:var(--margin);flex-direction:row-reverse}
+@keyframes cue-breathe{0%,100%{transform:scale(.7);opacity:.3}50%{transform:scale(1.1);opacity:.85}}
+@media (prefers-reduced-motion:reduce){.scroll-cue i{animation:none;opacity:.6}}
