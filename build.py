@@ -191,8 +191,8 @@ def book(p):
             f'role="group" aria-label="{e(p["client"])} publication, {len(fs)} pages">'
             f'<div class="book-stage"><img class="pg L" alt=""><img class="pg R" alt="">'
             f'<button type="button" class="book-hint" aria-label="Open the publication">'
-            f'<svg viewBox="0 0 120 24" aria-hidden="true"><path d="M118 12H4M14 2L3 12l11 10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
-            f'<span class="eyebrow">Open me</span></button></div>'
+            f'<span class="book-hint-in"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M120 12H4M14 2L3 12l11 10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+            f'<span class="eyebrow">Open me</span></span></button></div>'
             f'<button type="button" class="book-btn prev" aria-label="Previous pages">‹</button>'
             f'<button type="button" class="book-btn next" aria-label="Next pages">›</button></div>'
             f'<p class="eyebrow fan-note">{e(note)}</p></div>')

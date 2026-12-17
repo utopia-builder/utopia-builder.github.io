@@ -215,3 +215,10 @@ h3,.row-a,.foot-line{font-size:18px;line-height:26px}
 @keyframes book-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
 @media (prefers-reduced-motion:reduce){.book:hover .book-hint svg{animation:none}}
 @media (max-width:700px){.book-hint{padding-right:5%}.book-hint svg{width:48%}}
+.book-hint-in{display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:min(140px,40%)}
+.book-hint-in svg{width:100%;height:auto;display:block}
+.book-hint .eyebrow{text-align:right;margin-right:-.04em}
+.book:hover .book-hint svg,.book-hint:focus-visible svg{animation:none}
+.book:hover .book-hint-in,.book-hint:focus-visible .book-hint-in{animation:book-nudge 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.book:hover .book-hint-in{animation:none}}
+@media (max-width:700px){.book-hint-in{width:48%}.book-hint svg{width:100%}}
