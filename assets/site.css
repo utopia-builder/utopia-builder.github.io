@@ -228,3 +228,30 @@ p{font-size:12px;line-height:16px}
 .big{font-size:clamp(20px,calc(2.4vw - 6px),34px);line-height:1}
 .meta dd,.meta li,.row>.row-b,.markrow .label p,.webrow .label p{font-size:12px;line-height:18px}
 p.eyebrow,.eyebrow{font-size:11px;line-height:16px}
+/* Considered arrival, Dec 17: slow, short distances, one easing curve, nothing bounces */
+:root{--ease:cubic-bezier(.22,.61,.24,1)}
+.js .top,.js .hero>*{opacity:0;transform:translateY(10px)}
+.js.ready .top{opacity:1;transform:none;transition:opacity 1.1s var(--ease)}
+.js.ready .hero>*{opacity:1;transform:none;transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
+.js.ready .hero>*:nth-child(1){transition-delay:.12s}
+.js.ready .hero>*:nth-child(2){transition-delay:.26s}
+.js.ready .hero>*:nth-child(3){transition-delay:.42s}
+.js .reel figure{opacity:0}
+.js.ready .reel figure{opacity:1;transition:opacity 1.4s var(--ease) .55s}
+.js .rv{opacity:0;transform:translateY(18px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity 1.1s var(--ease),transform 1.3s var(--ease);transition-delay:calc(var(--rv,0) * .09s)}
+.js img{transition:opacity .9s var(--ease)}
+.js img:not(.ld){opacity:0}
+.js .book img,.js .fan img,.js .scroll-view img{transition:none}
+.js .book img:not(.ld),.js .fan img:not(.ld){opacity:1}
+/* Brand guide: a quiet lift, no bounce */
+.fan-page{transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.fan-page:not(.on):hover{animation:none}
+.fan-page:hover,.fan-page:focus-visible{transform:var(--t) translateY(-3%)}
+/* Case study and about copy sits closer to what it follows */
+.band.intro{padding-top:var(--s8)}
+@media (prefers-reduced-motion:reduce){.js .top,.js .hero>*,.js .reel figure,.js .rv,.js img:not(.ld){opacity:1!important;transform:none!important;transition:none!important}}
+/* Grey is for eyebrows only; paragraphs in headline black, light weight */
+p,.hero>.lede,.prose,.row>.row-b,.door-place,.meta dd,.meta li{color:var(--ink);font-weight:300}
+.eyebrow,.label h2,p.eyebrow,.fan-note,.book-hint .eyebrow{color:var(--mute);font-weight:400}
+.prose{max-width:64ch}

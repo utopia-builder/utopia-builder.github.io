@@ -51,7 +51,7 @@ def media(slug):
 
 def figure(m, alt, cls=""):
     if m["video"]:
-        auto = 'autoplay preload="metadata"' if m.get("auto") else 'preload="none"'
+        auto = 'preload="none" data-auto' if m.get("auto") else 'preload="none"'
         mode = 'controls playsinline preload="none"' if m.get("controls") else f'muted loop playsinline {auto}'
         inner = (f'<video {mode} poster="{m["src"]}" '
                  f'width="{m["w"]}" height="{m["h"]}"><source src="{m["video"]}" type="video/mp4"></video>')
@@ -96,6 +96,9 @@ def page(title, body, path, desc=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc or SITE['intro'])}">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="preconnect" href="https://p.typekit.net" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="https://use.typekit.net/tqj2knm.css">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -132,14 +135,14 @@ def home():
              '<img src="/assets/marks/opc.svg" alt="OPC mark"></figure>'
              '<p class="eyebrow">Wordmarks · Lettering</p><h3>Text and Marks</h3></a>'
              '<a class="tile s4" href="/web/"><figure class="tile-media">'
-             '<video muted loop playsinline autoplay preload="metadata" poster="/assets/work/for-the-boys/19.jpg" width="960" height="654">'
-             '<source src="/assets/work/for-the-boys/19.mp4" type="video/mp4"></video></figure>'
+             '<video muted loop playsinline preload="none" data-auto poster="/assets/home/web-tile.jpg" width="720" height="490">'
+             '<source src="/assets/home/web-tile.mp4" type="video/mp4"></video></figure>'
              '<p class="eyebrow">Sites · Animation · Film</p><h3>Web and motion</h3></a>'
              + "".join(tile(p, "s8 wide" if i == 0 else "s4") for i, p in enumerate(PROJECTS)))
     body = (hero(e(SITE["roles"]).replace(" · ", "&nbsp;· "), SITE["statement"], SITE["intro"])
             + f'<section class="wrap grid reel" aria-label="Bite Size Advent door animations">{reel}</section>'
             + section('<h2>Selected work</h2><p><a class="more" href="/work/">All case studies</a></p>', tiles)
-            + section('<h2>About</h2>', f'<p class="big s8">{e(SITE["about"][0])}</p>'
+            + section('<h2>About</h2>', f'<p class="prose s8">{e(SITE["about"][0])}</p>'
                       f'<p class="s8"><a class="more" href="/about/">More about Remy</a></p>'))
     page(f"{SITE['name']} · Creative Director", body, "index.html")
 
@@ -304,7 +307,7 @@ def case(i, p):
             at = 0 if json.load(open(os.path.join(ROOT, "assets/work", p["slug"], "site/site.json"))).get("lead") else (parts.index(f) + 1) if f else min(3, len(parts))
             parts[at:at] = sb
         gallery = "".join(parts)
-    body = (head + section(meta(p), f'<p class="big s8">{e(p["summary"])}</p>', "intro")
+    body = (head + section(meta(p), f'<p class="prose s8">{e(p["summary"])}</p>', "intro")
             + section("", gallery, "gallery")
             + section('<p class="eyebrow">Next project</p>',
                       f'<p class="big s8"><a class="next" href="/work/{nxt["slug"]}/">{e(nxt["title"])}</a></p>'))
@@ -337,7 +340,7 @@ def web():
         base = "/" + st["dir"].strip("/") + "/"
         if os.path.exists(os.path.join(d, "screen.mp4")):  # the screen recording, once it is in
             poster = f' poster="{base}screen.jpg"' if os.path.exists(os.path.join(d, "screen.jpg")) else ""
-            screen = (f'<div class="scroll-view"><video muted loop playsinline autoplay preload="metadata"{poster}>'
+            screen = (f'<div class="scroll-view"><video muted loop playsinline preload="none" data-auto{poster}>'
                       f'<source src="{base}screen.mp4" type="video/mp4"></video></div>')
         else:
             screen = f'<div class="scroll-view screen-todo"><p>Screen recording to come</p><p>{e(st["label"])}</p></div>'
@@ -365,11 +368,11 @@ def web():
 
 
 def about():
-    paras = f'<p class="big s8">{e(SITE["about"][0])}</p>' + "".join(f'<p class="prose s6">{e(t)}</p>' for t in SITE["about"][1:])
+    paras = f'<p class="prose s8">{e(SITE["about"][0])}</p>' + "".join(f'<p class="prose s6">{e(t)}</p>' for t in SITE["about"][1:])
     exp = "".join(f'<div class="row s8 grid sub"><p class="row-a">{e(a)}</p><p class="row-b">{e(b)}</p></div>' for a, b in SITE["experience"])
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
     clients = li(dict.fromkeys(p["client"] for p in PROJECTS if p["client"] != "Various brands"))
-    body = (hero(e(SITE["roles"]).replace(" · ", "&nbsp;· "), "About") + section("<h2>Remy Holwick</h2>", paras)
+    body = (hero(e(SITE["roles"]).replace(" · ", "&nbsp;· "), "About") + section("<h2>Remy Holwick</h2>", paras, "intro")
             + section("<h2>Experience</h2>", exp)
             + section("<h2>Brands and clients</h2>", f'<ul class="list s4">{clients}</ul>')
             + section("<h2>Recognition</h2>", f'<ul class="list s8">{li(SITE["recognition"])}</ul>')
@@ -381,7 +384,7 @@ def contact():
     mail = f'<p class="big s8"><a class="next" href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>' if SITE["email"] else ""
     links = f'<p class="s8 links"><a class="more" href="{SITE["linkedin"]}">LinkedIn</a><a class="more" href="{SITE["instagram"]}">Instagram</a></p>'
     body = (hero("Contact", "Let's work together.")
-            + section("<h2>Get in touch</h2>", '<p class="big s8">Open to creative director roles, freelance direction, and brand and campaign projects.</p>' + mail + links))
+            + section("<h2>Get in touch</h2>", '<p class="prose s8">Open to creative director roles, freelance direction, and brand and campaign projects.</p>' + mail + links, "intro"))
     page(f"Contact · {SITE['name']}", body, "contact/index.html")
 
 

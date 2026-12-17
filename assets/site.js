@@ -1,6 +1,6 @@
 // Videos outside the home reel play while hovered, or while on screen on touch devices.
 (function () {
-  var vids = document.querySelectorAll('video:not([autoplay]):not([controls])');
+  var vids = document.querySelectorAll('video:not([autoplay]):not([controls]):not([data-auto])');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) { document.querySelectorAll('video[autoplay]').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); return; }
   var touch = window.matchMedia('(hover: none)').matches;
@@ -68,4 +68,42 @@
     bk.addEventListener('touchend', function (ev) { if (x0 === null) return; var dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1); x0 = null; });
     show();
   });
+})();
+
+
+// Silent loops below the fold load and play only while on screen.
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vs = document.querySelectorAll('video[data-auto]');
+  if (reduce || !('IntersectionObserver' in window)) { if (!reduce) vs.forEach(function (v) { v.preload = 'metadata'; v.play().catch(function () {}); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (x) { var v = x.target; if (x.isIntersecting) { v.play().catch(function () {}); } else { v.pause(); } });
+  }, { rootMargin: '200px 0px', threshold: 0.15 });
+  vs.forEach(function (v) { io.observe(v); });
+})();
+
+// Arrival: the page settles in once, then each image and block eases up as it enters the view.
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('js')) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('img').forEach(function (im) {
+    if (im.complete && im.naturalWidth) { im.classList.add('ld'); return; }
+    var done = function () { im.classList.add('ld'); };
+    im.addEventListener('load', done); im.addEventListener('error', done);
+  });
+  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('ready'); }); });
+  var sel = 'main figure, main .tile, main .site, main .fan-block, main .book-block, main .plate, main .row, main .band>.label, main .band>.content>p, main .mdoor, main .door';
+  var els = Array.prototype.filter.call(document.querySelectorAll(sel), function (el) { return !el.closest('.hero') && !el.closest('.reel') && !el.parentElement.closest('.tile, .site, .door, .mdoor'); });
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+  els.forEach(function (el) {
+    el.classList.add('rv');
+    var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains('rv'); });
+    el.style.setProperty('--rv', Math.min(sibs.indexOf(el) % 3, 2));
+  });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
+  setTimeout(function () { els.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in'); }); }, 1600);
 })();
