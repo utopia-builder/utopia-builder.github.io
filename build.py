@@ -108,6 +108,7 @@ def page(title, body, path, desc=""):
 </head>
 <body>
 <header class="top wrap grid"><a class="mark" href="/">{e(SITE['name'])}</a><nav>{nav}</nav></header>
+<div class="bar"><div class="wrap bar-in"><a class="mark" href="/">{e(SITE['name'])}</a><nav aria-label="Site, pinned">{nav}</nav></div></div>
 <main>
 {body}
 </main>

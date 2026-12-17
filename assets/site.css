@@ -276,3 +276,20 @@ p.eyebrow,.eyebrow{font-size:11px;line-height:16px}
 @media (max-width:1000px){.hero>.clients{grid-column:1/span 9}}
 @media (max-width:640px){.hero>.clients{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.clients-in{transition:opacity .4s linear;transform:none}}
+
+/* Pinned bar: once the header scrolls away, a thin bar with the name and menu slides down and stays */
+.bar{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--paper);box-shadow:0 1px 0 var(--line);transform:translateY(-101%);visibility:hidden;transition:transform .7s var(--ease),visibility 0s linear .7s}
+.bar.on{transform:none;visibility:visible;transition:transform .7s var(--ease),visibility 0s}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding-top:14px;padding-bottom:14px}
+.bar .mark{font-family:var(--sans);font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:13px;line-height:20px;white-space:nowrap}
+.bar nav{display:flex;gap:var(--s4);font-size:12px;line-height:20px;letter-spacing:.04em}
+.bar nav a{white-space:nowrap;border-bottom:1px solid transparent}
+.bar nav a:hover{border-bottom-color:currentColor}
+@media (min-width:1001px){.bar-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}.bar .mark{grid-column:1/span 4}.bar nav{grid-column:5/-1;gap:var(--s6);font-size:13px}}
+@media (max-width:700px){
+ .bar nav{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:24px}
+ .bar-in{flex-direction:column;align-items:flex-start;gap:4px;padding-top:10px;padding-bottom:8px}
+ .bar nav{gap:18px;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .bar nav::-webkit-scrollbar{display:none}
+}
+@media (prefers-reduced-motion:reduce){.bar,.bar.on{transition:none}}

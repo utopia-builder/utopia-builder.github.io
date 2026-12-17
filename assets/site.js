@@ -131,3 +131,11 @@
     window.addEventListener('scroll', on, { passive: true }); on();
   }
 })();
+
+
+// Pinned bar: shows once the page header has scrolled out of view.
+(function () {
+  var top = document.querySelector('.top'), bar = document.querySelector('.bar');
+  if (!top || !bar || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) { bar.classList.toggle('on', !es[0].isIntersecting); }).observe(top);
+})();
