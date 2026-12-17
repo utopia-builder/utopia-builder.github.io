@@ -311,7 +311,8 @@ def case(i, p):
             at = 0 if json.load(open(os.path.join(ROOT, "assets/work", p["slug"], "site/site.json"))).get("lead") else (parts.index(f) + 1) if f else min(3, len(parts))
             parts[at:at] = sb
         gallery = "".join(parts)
-    body = (head + section(meta(p), f'<p class="prose s8">{e(p["summary"])}</p>', "intro")
+    body = ('<div class="scroll-cue" aria-hidden="true"><i></i><span class="eyebrow">Scroll</span></div>'
+            + head + section(meta(p), f'<p class="prose s8">{e(p["summary"])}</p>', "intro")
             + section("", gallery, "gallery")
             + section('<p class="eyebrow">Next project</p>',
                       f'<p class="big s8"><a class="next" href="/work/{nxt["slug"]}/">{e(nxt["title"])}</a></p>'))

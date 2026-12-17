@@ -107,3 +107,12 @@
   els.forEach(function (el) { io.observe(el); });
   setTimeout(function () { els.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in'); }); }, 1600);
 })();
+
+
+// Scroll cue on case studies: there until the reader moves, then it steps aside.
+(function () {
+  var cue = document.querySelector('.scroll-cue');
+  if (!cue) return;
+  function check() { cue.classList.toggle('gone', window.scrollY > 40); }
+  window.addEventListener('scroll', check, { passive: true }); check();
+})();
