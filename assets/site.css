@@ -269,10 +269,9 @@ p.eyebrow,.eyebrow{font-size:11px;line-height:16px}
 @media (prefers-reduced-motion:reduce){.scroll-cue i{animation:none;opacity:.6}}
 
 /* LOCKED by Remy, Dec 17 01:37: clients line text. Previous clients: drops down from under the intro on hover (desktop) or on first scroll (touch) */
-.hero>.clients{grid-column:5/span 7;overflow:hidden;margin-top:var(--s2);padding-bottom:2px}
-.clients-in{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;transform:translateY(-110%);opacity:0;transition:transform 1s var(--ease),opacity .8s var(--ease)}
+.hero>.clients{grid-column:5/span 5;margin-top:var(--s2)}
+.clients-in{transform:translateY(-8px);opacity:0;transition:transform .9s var(--ease),opacity .9s var(--ease)}
 .hero.show-clients .clients-in{transform:none;opacity:1}
-.clients-names{font-family:var(--sans);font-weight:600;font-size:12px;line-height:18px;letter-spacing:.14em;color:var(--ink)}
 @media (max-width:1000px){.hero>.clients{grid-column:1/span 9}}
 @media (max-width:640px){.hero>.clients{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.clients-in{transition:opacity .4s linear;transform:none}}

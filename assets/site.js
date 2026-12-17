@@ -118,14 +118,15 @@
 })();
 
 
-// Previous clients drop down: hover over the hero on desktop, first scroll on touch screens.
+// Previous clients drop down: only while the mouse is over the intro text on desktop; first scroll on touch screens.
 (function () {
   var hero = document.querySelector('.hero');
   if (!hero || !hero.querySelector('.clients')) return;
-  var t;
+  var lede = hero.querySelector('.lede');
   if (window.matchMedia('(hover: hover)').matches) {
-    hero.addEventListener('mouseenter', function () { clearTimeout(t); hero.classList.add('show-clients'); });
-    hero.addEventListener('mouseleave', function () { t = setTimeout(function () { hero.classList.remove('show-clients'); }, 700); });
+    if (!lede) return;
+    lede.addEventListener('mouseenter', function () { hero.classList.add('show-clients'); });
+    lede.addEventListener('mouseleave', function () { hero.classList.remove('show-clients'); });
   } else {
     var on = function () { if (window.scrollY > 12) { hero.classList.add('show-clients'); window.removeEventListener('scroll', on); } };
     window.addEventListener('scroll', on, { passive: true }); on();
