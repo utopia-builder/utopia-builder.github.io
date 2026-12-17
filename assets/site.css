@@ -355,3 +355,9 @@ p.eyebrow,.eyebrow{font-size:11px;line-height:16px}
 .top nav a,.foot nav a,.more,.next,.top nav a:hover,.foot nav a:hover,.next:hover{border-bottom:0;text-decoration:none}
 a,a:hover{text-decoration:none}
 .band>.label .more{border-bottom:1px solid currentColor}
+
+/* Hover cue: links ease back slightly; the hand cursor on everything that can be pressed */
+a[href],button,.fan-page,.book .pg,.book-hint{cursor:pointer}
+a[href]:not(.tile){transition:opacity .35s var(--ease)}
+a[href]:not(.tile):hover{opacity:.6}
+@media (hover:none){a[href]:not(.tile):hover{opacity:1}}
