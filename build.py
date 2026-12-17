@@ -125,9 +125,9 @@ def page(title, body, path, desc=""):
         f.write(doc)
 
 
-def hero(eyebrow, title, lede=""):
+def hero(eyebrow, title, lede="", after=""):
     l = f'<p class="lede">{e(lede)}</p>' if lede else ""
-    return f'<section class="wrap grid hero"><p class="eyebrow">{eyebrow}</p><h1>{e(title)}</h1>{l}</section>'
+    return f'<section class="wrap grid hero"><p class="eyebrow">{eyebrow}</p><h1>{e(title)}</h1>{l}{after}</section>'
 
 
 def home():
@@ -143,7 +143,10 @@ def home():
              '<source src="/assets/home/web-tile.mp4" type="video/mp4"></video></figure>'
              '<p class="eyebrow">Sites · Animation · Film</p><h3>Web and motion</h3></a>'
              + "".join(tile(p, "s8 wide" if i == 0 else "s4") for i, p in enumerate(PROJECTS)))
-    body = (hero(e(SITE["roles"]).replace(" · ", "&nbsp;· "), SITE["statement"], SITE["intro"])
+    clients = "&nbsp;| ".join(e(c.upper()).replace(" ", "&nbsp;") for c in SITE.get("previous_clients", []))
+    drop = (f'<div class="clients"><p class="clients-in"><span class="eyebrow">Previous clients include</span>'
+            f'<span class="clients-names">{clients}</span></p></div>') if clients else ""
+    body = (hero(e(SITE["roles"]).replace(" · ", "&nbsp;· "), SITE["statement"], SITE["intro"], drop)
             + f'<section class="wrap grid reel" aria-label="Bite Size Advent door animations">{reel}</section>'
             + section('<h2>Selected work</h2><p><a class="more" href="/work/">All case studies</a></p>', tiles)
             + section('<h2>About</h2>', f'<p class="prose s8">{e(SITE["about"][0])}</p>'
