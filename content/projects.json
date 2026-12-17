@@ -156,7 +156,8 @@
    "Labels and packaging",
    "Packshots and campaign",
    "Retail presentation decks"
-  ]
+  ],
+  "hidden": true
  },
  {
   "slug": "jakett-ny",
