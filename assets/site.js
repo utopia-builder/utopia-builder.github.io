@@ -44,7 +44,7 @@
     function show() {
       L.src = src(2 * s - 1); R.src = src(2 * s);
       if (!L.getAttribute('src')) L.removeAttribute('src'); if (!R.getAttribute('src')) R.removeAttribute('src');
-      prev.disabled = s === 0; next.disabled = s >= last;
+      prev.disabled = s === 0; next.disabled = s >= last; bk.classList.toggle('closed', s === 0);
       [2 * s + 1, 2 * s + 2].forEach(function (i) { if (i < n) { var im = new Image(); im.src = pages[i]; } });
     }
     function turn(dir) {
@@ -59,6 +59,7 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () { leaf.style.transform = 'rotateY(' + (dir > 0 ? -180 : 180) + 'deg)'; }); });
       setTimeout(function () { s += dir; show(); leaf.remove(); busy = false; }, 720);
     }
+    var hint = bk.querySelector('.book-hint'); if (hint) hint.addEventListener('click', function () { turn(1); });
     R.addEventListener('click', function () { turn(1); }); L.addEventListener('click', function () { turn(-1); });
     next.addEventListener('click', function () { turn(1); }); prev.addEventListener('click', function () { turn(-1); });
     bk.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowRight') turn(1); if (ev.key === 'ArrowLeft') turn(-1); });

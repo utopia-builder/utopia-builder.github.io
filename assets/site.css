@@ -205,3 +205,13 @@ h3,.row-a,.foot-line{font-size:18px;line-height:26px}
 .book-btn.prev{left:8px}.book-btn.next{right:8px}
 .book-btn:disabled{opacity:.25;cursor:default}
 @media (max-width:700px){.book{padding:8% 3% 4%}.book-btn{width:30px;height:30px;font-size:20px;top:auto;bottom:-2px;transform:none}.book-btn.prev{left:calc(50% - 40px)}.book-btn.next{right:calc(50% - 40px)}.book{padding-bottom:42px}}
+/* Closed publication: an arrow beside the cover says open me, and floats on hover */
+.book-hint{position:absolute;left:0;top:0;width:50%;height:100%;display:none;flex-direction:column;align-items:flex-end;justify-content:center;gap:10px;padding-right:7%;border:0;background:none;color:var(--ink);cursor:pointer}
+.book.closed .book-hint{display:flex}
+.book.closed .book-btn{display:none}
+.book-hint svg{width:min(140px,40%);height:auto;transition:transform .3s}
+.book-hint .eyebrow{color:var(--mute)}
+.book:hover .book-hint svg,.book-hint:focus-visible svg{animation:book-nudge 1.1s ease-in-out infinite}
+@keyframes book-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
+@media (prefers-reduced-motion:reduce){.book:hover .book-hint svg{animation:none}}
+@media (max-width:700px){.book-hint{padding-right:5%}.book-hint svg{width:48%}}
