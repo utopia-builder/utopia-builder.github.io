@@ -255,7 +255,7 @@ p.eyebrow,.eyebrow{font-size:11px;line-height:16px}
 p,.hero>.lede,.prose,.row>.row-b,.door-place,.meta dd,.meta li{color:var(--ink);font-weight:300}
 .eyebrow,.label h2,p.eyebrow,.fan-note,.book-hint .eyebrow{color:var(--mute);font-weight:400}
 .prose{max-width:64ch}
-/* Paragraphs +2px (Dec 17, 01:29) */
+/* LOCKED by Remy, Dec 17 01:30: paragraph size, spacing and colour. Do not change. */
 p{font-size:14px;line-height:19px}
 .hero>.lede,.prose{font-size:14px;line-height:21px}
 .meta dd,.meta li,.row>.row-b,.markrow .label p,.webrow .label p{font-size:14px;line-height:21px}
