@@ -7,7 +7,7 @@ SITE = json.load(open(os.path.join(ROOT, "content/site.json"), encoding="utf-8")
 PROJECTS = [p for p in json.load(open(os.path.join(ROOT, "content/projects.json"), encoding="utf-8")) if not p.get("hidden")]
 DOORS = json.load(open(os.path.join(ROOT, "content/doors.json"), encoding="utf-8"))
 e = html.escape
-NAV = (("/marks/", "Text and Marks"), ("/web/", "Web and motion"), ("/work/", "360 case studies"), ("/about/", "About"), ("/contact/", "Contact"))
+NAV = (("/marks/", "Text and marks"), ("/web/", "Web and motion"), ("/work/", "360 case studies"), ("/about/", "About"), ("/contact/", "Contact"))
 
 
 def jpeg_size(path):
@@ -138,7 +138,7 @@ def home():
     # Selected work: Text and Marks, then Web and motion, then every case study (Remy, Dec 16)
     tiles = ('<a class="tile s4" href="/marks/"><figure class="tile-media plate-tile">'
              '<img src="/assets/marks/opc.svg" alt="OPC mark"></figure>'
-             '<p class="eyebrow">Wordmarks · Lettering</p><h3>Text and Marks</h3></a>'
+             '<p class="eyebrow">Wordmarks · Lettering</p><h3>Text and marks</h3></a>'
              '<a class="tile s4" href="/web/"><figure class="tile-media">'
              '<video muted loop playsinline preload="none" data-auto poster="/assets/home/web-tile.jpg" width="720" height="490">'
              '<source src="/assets/home/web-tile.mp4" type="video/mp4"></video></figure>'
@@ -337,7 +337,7 @@ def marks():
             cells.append(f'<div class="plate {"s4" if pair else "s8 one"}">{img}</div>')
         label = f'<h2>{e(m["title"])}</h2><p>{e(m["client"])}</p><p class="mutep">{e(m["what"])}</p>'
         rows.append(section(label, "".join(cells), "markrow"))
-    page(f"Text and Marks · {SITE['name']}", hero("Lettering, logos and marks", "Text and Marks") + "".join(rows), "marks/index.html")
+    page(f"Text and marks · {SITE['name']}", hero("Lettering, logos and marks", "Text and marks") + "".join(rows), "marks/index.html")
 
 
 def web():
