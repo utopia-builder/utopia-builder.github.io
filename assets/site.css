@@ -176,7 +176,7 @@ figure.cut{background:none}
 .eyebrow,.label h2,.screen-todo p{font-family:var(--mono);font-weight:400;letter-spacing:.04em;text-transform:none}
 @media (min-width:1001px){.hero>.eyebrow{grid-column:1/span 3}}
 .hero>h1,h3,.door-name,.row-a,.list li,.foot-line,.top>.mark,.tile-media.empty{font-family:var(--sans);font-weight:600;text-transform:uppercase;letter-spacing:.1em}
-.hero>h1{font-size:clamp(30px,3.6vw,60px);line-height:1.12;letter-spacing:.05em}
+.hero>h1{font-size:clamp(30px,3.6vw,60px);line-height:1.12;letter-spacing:.025em}
 h3,.row-a,.foot-line{font-size:18px;line-height:26px}
 .list li{font-size:18px;line-height:36px}
 .top>.mark{font-size:15px;line-height:24px}
@@ -184,3 +184,4 @@ h3,.row-a,.foot-line{font-size:18px;line-height:26px}
 .tile-media.plate-tile{display:flex;align-items:center;justify-content:center;background:var(--tint)}
 .tile-media.plate-tile img{width:62%;height:auto;max-height:48%;object-fit:contain}
 .tile:hover .tile-media.plate-tile img{opacity:1}
+@media (max-width:700px){.top>nav{flex-wrap:wrap;gap:4px 20px}.top nav a{white-space:nowrap}}
