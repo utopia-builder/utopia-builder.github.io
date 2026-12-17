@@ -86,6 +86,10 @@ def section(label, content, cls=""):
             f'<div class="content grid sub">{content}</div></section>')
 
 
+import hashlib
+ASSET_V = hashlib.md5((open(os.path.join(ROOT, "assets/site.css"), "rb").read() + open(os.path.join(ROOT, "assets/site.js"), "rb").read())).hexdigest()[:8]
+
+
 def page(title, body, path, desc=""):
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
     mail = f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>' if SITE["email"] else ""
@@ -100,7 +104,7 @@ def page(title, body, path, desc=""):
 <link rel="preconnect" href="https://p.typekit.net" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="https://use.typekit.net/tqj2knm.css">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 </head>
 <body>
 <header class="top wrap grid"><a class="mark" href="/">{e(SITE['name'])}</a><nav>{nav}</nav></header>
@@ -111,7 +115,7 @@ def page(title, body, path, desc=""):
 <p class="foot-line"><a href="/contact/">Let's work together.</a></p>
 <nav>{mail}<a href="{SITE['instagram']}">Instagram</a><a href="{SITE['linkedin']}">LinkedIn</a></nav>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
