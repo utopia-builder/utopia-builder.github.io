@@ -10,13 +10,6 @@
    "case": "baby-le-bebe"
   },
   {
-   "name": "Baby le Bébé",
-   "what": "Reporting dashboard",
-   "kind": "Dashboard",
-   "label": "Channel performance",
-   "dir": "assets/web/baby-le-bebe-reporting"
-  },
-  {
    "name": "Lulu and Bread",
    "what": "Website",
    "kind": "Website",
@@ -29,7 +22,6 @@
    "what": "Agency website",
    "kind": "Website",
    "label": "hellonewfam.com",
-   "url": "https://www.hellonewfam.com",
    "dir": "assets/web/new-familiar-creative"
   }
  ],
