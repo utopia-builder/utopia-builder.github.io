@@ -108,7 +108,7 @@ def page(title, body, path, desc=""):
 </head>
 <body>
 <header class="top wrap grid"><a class="mark" href="/">{e(SITE['name'])}</a><nav>{nav}</nav></header>
-<div class="bar"><div class="wrap bar-in"><a class="mark" href="/">{e(SITE['name'])}</a><nav aria-label="Site, pinned">{nav}</nav></div></div>
+<script>(function(){{var t=document.querySelector('.top');function m(){{var s=t.classList.contains('slim');t.classList.add('measuring');t.classList.remove('slim');document.documentElement.style.setProperty('--head',t.offsetHeight+'px');if(s)t.classList.add('slim');t.offsetHeight;t.classList.remove('measuring')}}m();window.__head=m}})()</script>
 <main>
 {body}
 </main>

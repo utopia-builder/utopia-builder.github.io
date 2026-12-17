@@ -134,9 +134,12 @@
 })();
 
 
-// Pinned bar: shows once the page header has scrolled out of view.
+// Header: narrows once the page moves, stays on screen; re-measured on resize and when fonts land.
 (function () {
-  var top = document.querySelector('.top'), bar = document.querySelector('.bar');
-  if (!top || !bar || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) { bar.classList.toggle('on', !es[0].isIntersecting); }).observe(top);
+  var t = document.querySelector('.top');
+  if (!t) return;
+  function check() { t.classList.toggle('slim', window.scrollY > 8); }
+  window.addEventListener('scroll', check, { passive: true }); check();
+  var r; window.addEventListener('resize', function () { clearTimeout(r); r = setTimeout(function () { window.__head && window.__head(); }, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { window.__head && window.__head(); });
 })();
