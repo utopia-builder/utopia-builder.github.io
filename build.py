@@ -136,7 +136,7 @@ def home():
              '<source src="/assets/work/for-the-boys/19.mp4" type="video/mp4"></video></figure>'
              '<p class="eyebrow">Sites · Animation · Film</p><h3>Web and motion</h3></a>'
              + "".join(tile(p, "s8 wide" if i == 0 else "s4") for i, p in enumerate(PROJECTS)))
-    body = (hero(e(SITE["roles"]), SITE["statement"], SITE["intro"])
+    body = (hero(e(SITE["roles"]).replace(" · ", "&nbsp;· "), SITE["statement"], SITE["intro"])
             + f'<section class="wrap grid reel" aria-label="Bite Size Advent door animations">{reel}</section>'
             + section('<h2>Selected work</h2><p><a class="more" href="/work/">All case studies</a></p>', tiles)
             + section('<h2>About</h2>', f'<p class="big s8">{e(SITE["about"][0])}</p>'
@@ -344,7 +344,7 @@ def about():
     exp = "".join(f'<div class="row s8 grid sub"><p class="row-a">{e(a)}</p><p class="row-b">{e(b)}</p></div>' for a, b in SITE["experience"])
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
     clients = li(dict.fromkeys(p["client"] for p in PROJECTS if p["client"] != "Various brands"))
-    body = (hero(e(SITE["roles"]), "About") + section("<h2>Remy Holwick</h2>", paras)
+    body = (hero(e(SITE["roles"]).replace(" · ", "&nbsp;· "), "About") + section("<h2>Remy Holwick</h2>", paras)
             + section("<h2>Experience</h2>", exp)
             + section("<h2>Brands and clients</h2>", f'<ul class="list s4">{clients}</ul>')
             + section("<h2>Recognition</h2>", f'<ul class="list s8">{li(SITE["recognition"])}</ul>')
