@@ -42,6 +42,14 @@
     "case": "sous-le-manteau"
    },
    {
+    "src": "/assets/motion/arcs/arcs.jpg",
+    "video": "/assets/motion/arcs/arcs.mp4",
+    "w": 1600,
+    "h": 670,
+    "name": "ARCS",
+    "what": "Title Sequence for Sebastian Mlynarski's ARCS"
+   },
+   {
     "src": "/assets/work/for-the-boys/19.jpg",
     "video": "/assets/work/for-the-boys/19.mp4",
     "w": 960,

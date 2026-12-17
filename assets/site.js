@@ -32,3 +32,39 @@
     document.addEventListener('click', function (ev) { if (!fan.contains(ev.target)) { set(null); } });
   });
 })();
+
+// Flippable publication: a two-page spread; select the right page (or ›) to turn forward, the left page (or ‹) to turn back.
+(function () {
+  document.querySelectorAll('.book').forEach(function (bk) {
+    var pages = JSON.parse(bk.getAttribute('data-pages')), n = pages.length;
+    var stage = bk.querySelector('.book-stage'), L = bk.querySelector('.pg.L'), R = bk.querySelector('.pg.R');
+    var prev = bk.querySelector('.prev'), next = bk.querySelector('.next');
+    var s = 0, busy = false, last = Math.ceil(n / 2);  // spread s shows pages 2s-1 (left) and 2s (right); s = 0 is the cover alone
+    function src(i) { return i >= 0 && i < n ? pages[i] : ''; }
+    function show() {
+      L.src = src(2 * s - 1); R.src = src(2 * s);
+      if (!L.getAttribute('src')) L.removeAttribute('src'); if (!R.getAttribute('src')) R.removeAttribute('src');
+      prev.disabled = s === 0; next.disabled = s >= last;
+      [2 * s + 1, 2 * s + 2].forEach(function (i) { if (i < n) { var im = new Image(); im.src = pages[i]; } });
+    }
+    function turn(dir) {
+      if (busy || (dir > 0 && s >= last) || (dir < 0 && s === 0)) return;
+      busy = true;
+      var leaf = document.createElement('div'), a = document.createElement('img'), b = document.createElement('img');
+      leaf.className = 'leaf ' + (dir > 0 ? 'fwd' : 'back'); b.className = 'rear';
+      if (dir > 0) { a.src = src(2 * s); b.src = src(2 * s + 1); R.src = src(2 * s + 2) || ''; if (!R.getAttribute('src')) R.removeAttribute('src'); }
+      else { a.src = src(2 * s - 1); b.src = src(2 * s - 2); L.src = src(2 * s - 3) || ''; if (!L.getAttribute('src')) L.removeAttribute('src'); }
+      if (!a.getAttribute('src')) a.style.visibility = 'hidden'; if (!b.getAttribute('src')) b.style.visibility = 'hidden';
+      leaf.appendChild(a); leaf.appendChild(b); stage.appendChild(leaf);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { leaf.style.transform = 'rotateY(' + (dir > 0 ? -180 : 180) + 'deg)'; }); });
+      setTimeout(function () { s += dir; show(); leaf.remove(); busy = false; }, 720);
+    }
+    R.addEventListener('click', function () { turn(1); }); L.addEventListener('click', function () { turn(-1); });
+    next.addEventListener('click', function () { turn(1); }); prev.addEventListener('click', function () { turn(-1); });
+    bk.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowRight') turn(1); if (ev.key === 'ArrowLeft') turn(-1); });
+    var x0 = null;
+    bk.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+    bk.addEventListener('touchend', function (ev) { if (x0 === null) return; var dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1); x0 = null; });
+    show();
+  });
+})();

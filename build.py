@@ -177,6 +177,24 @@ def fan(p):
             f'<p class="eyebrow fan-note">{e(note)}</p></div>')
 
 
+def book(p):
+    """A small printed publication as a two-page spread; select a page to turn it."""
+    d = os.path.join(ROOT, "assets/work", p["slug"], "book")
+    if not os.path.isdir(d):
+        return ""
+    fs = sorted(x for x in os.listdir(d) if x.endswith(".jpg"))
+    w, h = jpeg_size(os.path.join(d, fs[0]))
+    lab = os.path.join(d, "label.txt")
+    note = open(lab).read().strip() if os.path.exists(lab) else "Publication · select a page to turn it"
+    srcs = json.dumps([f"/assets/work/{p['slug']}/book/{x}" for x in fs])
+    return (f'<div class="book-block s8"><div class="book" style="--pr:{w}/{h}" data-pages=\'{srcs}\' tabindex="0" '
+            f'role="group" aria-label="{e(p["client"])} publication, {len(fs)} pages">'
+            f'<div class="book-stage"><img class="pg L" alt=""><img class="pg R" alt=""></div>'
+            f'<button type="button" class="book-btn prev" aria-label="Previous pages">‹</button>'
+            f'<button type="button" class="book-btn next" aria-label="Next pages">›</button></div>'
+            f'<p class="eyebrow fan-note">{e(note)}</p></div>')
+
+
 def laptop_view(d, base, label, url, kind):
     """A slowly scrolling page capture inside a laptop, on a tinted panel."""
     w, h = jpeg_size(os.path.join(d, "home.jpg" if kind == "Website" else "pdp.jpg"))
@@ -274,6 +292,10 @@ def case(i, p):
         if f:  # after the opening image group, so the guide sits high on the page
             at = fan_at if fan_at is not None else next((k for k, (m, c) in enumerate(seq) if k and "wide" in c), len(parts))
             parts.insert(at, f)
+        bk = book(p)
+        if bk:  # the publication follows the brand guide, a few rows further down
+            at = (parts.index(f) + 4) if f else min(4, len(parts))
+            parts.insert(min(at, len(parts)), bk)
         sb = site_block(p)
         if sb:  # the website sits straight after the brand guide, or after the opening images
             at = 0 if json.load(open(os.path.join(ROOT, "assets/work", p["slug"], "site/site.json"))).get("lead") else (parts.index(f) + 1) if f else min(3, len(parts))

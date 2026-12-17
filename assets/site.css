@@ -185,3 +185,23 @@ h3,.row-a,.foot-line{font-size:18px;line-height:26px}
 .tile-media.plate-tile img{width:62%;height:auto;max-height:48%;object-fit:contain}
 .tile:hover .tile-media.plate-tile img{opacity:1}
 @media (max-width:700px){.top>nav{flex-wrap:wrap;gap:4px 20px}.top nav a{white-space:nowrap}}
+/* Flippable publication, Dec 17 */
+.book-block{margin:0}
+.book{position:relative;background:var(--tint);padding:6% 5%;outline:none;user-select:none}
+.book-stage{position:relative;width:100%;aspect-ratio:calc(2 * var(--pr));perspective:2200px;margin:0 auto}
+.book .pg,.book .leaf{position:absolute;top:0;width:50%;height:100%;object-fit:cover}
+.book .pg.L,.book .leaf.back{left:0}
+.book .pg.R,.book .leaf.fwd{left:50%}
+.book .pg[src=""],.book .pg:not([src]){visibility:hidden}
+.book .pg.L{box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.25)}
+.book .pg.R{box-shadow:inset 18px 0 24px -18px rgba(0,0,0,.25)}
+.book .pg{cursor:pointer;filter:drop-shadow(0 6px 14px rgba(33,26,32,.14))}
+.book .leaf{transform-style:preserve-3d;transition:transform .7s cubic-bezier(.45,.05,.25,1);z-index:5}
+.book .leaf.fwd{transform-origin:left center}
+.book .leaf.back{transform-origin:right center}
+.book .leaf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backface-visibility:hidden}
+.book .leaf img.rear{transform:rotateY(180deg)}
+.book-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(250,250,250,.9);color:var(--ink);font:400 26px/1 var(--sans);cursor:pointer;z-index:9}
+.book-btn.prev{left:8px}.book-btn.next{right:8px}
+.book-btn:disabled{opacity:.25;cursor:default}
+@media (max-width:700px){.book{padding:8% 3% 4%}.book-btn{width:30px;height:30px;font-size:20px;top:auto;bottom:-2px;transform:none}.book-btn.prev{left:calc(50% - 40px)}.book-btn.next{right:calc(50% - 40px)}.book{padding-bottom:42px}}
