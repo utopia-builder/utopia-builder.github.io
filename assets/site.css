@@ -293,3 +293,6 @@ p.eyebrow,.eyebrow{font-size:11px;line-height:16px}
  .bar nav::-webkit-scrollbar{display:none}
 }
 @media (prefers-reduced-motion:reduce){.bar,.bar.on{transition:none}}
+
+/* Header: half the space above the name and menu (Remy, Dec 17 01:43) */
+.top{padding-top:calc(var(--s6) / 2)}
