@@ -4,7 +4,7 @@ import html, json, os, re, struct
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = json.load(open(os.path.join(ROOT, "content/site.json"), encoding="utf-8"))
-PROJECTS = json.load(open(os.path.join(ROOT, "content/projects.json"), encoding="utf-8"))
+PROJECTS = [p for p in json.load(open(os.path.join(ROOT, "content/projects.json"), encoding="utf-8")) if not p.get("hidden")]
 DOORS = json.load(open(os.path.join(ROOT, "content/doors.json"), encoding="utf-8"))
 e = html.escape
 NAV = (("/marks/", "Text and Marks"), ("/web/", "Web and motion"), ("/work/", "360 case studies"), ("/about/", "About"), ("/contact/", "Contact"))
@@ -300,13 +300,21 @@ def web():
     """Web and motion: sites in laptops, then door animations and a film."""
     W = json.load(open(os.path.join(ROOT, "content/web.json"), encoding="utf-8"))
     rows = []
-    for s in W["sites"]:
-        d = os.path.join(ROOT, s["dir"])
-        info = json.load(open(os.path.join(d, "site.json")))
-        base = "/" + s["dir"].strip("/") + "/"
-        views = laptop_view(d, base, info["label"], info["url"], "Website")
-        more = f'<p><a class="more" href="/work/{s["case"]}/">Case study</a></p>' if s.get("case") else ""
-        rows.append(section(f'<h2>{e(s["name"])}</h2><p>{e(s["what"])}</p>{more}', views, "webrow"))
+    for st in W["sites"]:
+        d = os.path.join(ROOT, st["dir"])
+        base = "/" + st["dir"].strip("/") + "/"
+        if os.path.exists(os.path.join(d, "screen.mp4")):  # the screen recording, once it is in
+            poster = f' poster="{base}screen.jpg"' if os.path.exists(os.path.join(d, "screen.jpg")) else ""
+            screen = (f'<div class="scroll-view"><video muted loop playsinline autoplay preload="metadata"{poster}>'
+                      f'<source src="{base}screen.mp4" type="video/mp4"></video></div>')
+        else:
+            screen = f'<div class="scroll-view screen-todo"><p>Screen recording to come</p><p>{e(st["label"])}</p></div>'
+        link = f' · <a href="{e(st["url"])}" rel="noopener">{e(st["label"])} ↗</a>' if st.get("url") else f' · {e(st["label"])}'
+        view = (f'<div class="site s8"><div class="laptop-panel"><div class="laptop"><div class="laptop-lid">'
+                f'<div class="site-bar"><i></i><i></i><i></i><span>{e(st["label"])}</span></div>{screen}</div>'
+                f'<div class="laptop-base"></div></div></div><p class="eyebrow fan-note">{e(st["kind"])}{link}</p></div>')
+        more = f'<p><a class="more" href="/work/{st["case"]}/">Case study</a></p>' if st.get("case") else ""
+        rows.append(section(f'<h2>{e(st["name"])}</h2><p>{e(st["what"])}</p>{more}', view, "webrow"))
     mo = W["motion"]
     cells = []
     for n in mo["doors"]:
@@ -318,7 +326,8 @@ def web():
                         f'<div class="motion-doors s8">{"".join(cells)}</div>', "webrow"))
     f = mo["film"]
     film = figure({"src": f["src"], "w": f["w"], "h": f["h"], "video": f["video"], "controls": True}, f["what"], "s8 wide")
-    rows.append(section(f'<h2>{e(f["name"])}</h2><p>{e(f["what"])}</p><p><a class="more" href="/work/{f["case"]}/">Case study</a></p>',
+    more = f'<p><a class="more" href="/work/{f["case"]}/">Case study</a></p>' if f.get("case") and any(p["slug"] == f["case"] for p in PROJECTS) else ""
+    rows.append(section(f'<h2>{e(f["name"])}</h2><p>{e(f["what"])}</p>{more}',
                         film, "webrow"))
     page(f"Web and motion · {SITE['name']}", hero("Sites, animation and film", "Web and motion") + "".join(rows), "web/index.html")
 

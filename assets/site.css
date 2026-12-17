@@ -167,3 +167,7 @@ figure.cut{background:none}
 /* landscape decks, such as the tarot series */
 .fan.land .fan-page{width:44%;--t:translate(-50%,-50%) translateX(calc(var(--o) * 22%)) translateY(calc(var(--o) * var(--o) * 2.2%)) rotate(calc(var(--o) * 2.6deg))}
 .fan.land .fan-page.on{transform:translate(-50%,-50%) scale(1.75)}
+.screen-todo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--paper)}
+.screen-todo p{font-size:11px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.screen-todo p+p{letter-spacing:.04em;text-transform:none;font-size:13px;color:var(--ink)}
+.scroll-view video{display:block;width:100%;height:100%;object-fit:cover;object-position:top}

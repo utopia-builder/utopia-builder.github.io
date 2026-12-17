@@ -225,7 +225,8 @@
    "Photoshoot creative direction",
    "Copy update",
    "Animated ad creative"
-  ]
+  ],
+  "hidden": true
  },
  {
   "slug": "for-the-boys",
@@ -246,6 +247,7 @@
    "Brand voice and copy",
    "Campaign photo, GIF and video",
    "Shopify site"
-  ]
+  ],
+  "hidden": true
  }
 ]

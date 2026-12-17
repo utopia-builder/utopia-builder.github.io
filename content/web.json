@@ -1,11 +1,61 @@
 {
  "sites": [
-  {"name": "Baby le Bébé", "what": "Shopify site", "dir": "assets/work/baby-le-bebe/site", "case": "baby-le-bebe"},
-  {"name": "Love Eats", "what": "Shopify site", "dir": "assets/work/love-eats/site", "case": "love-eats"}
+  {
+   "name": "Baby le Bébé",
+   "what": "Shopify site",
+   "kind": "Website",
+   "label": "babylebebe.com",
+   "url": "https://babylebebe.com",
+   "dir": "assets/web/baby-le-bebe",
+   "case": "baby-le-bebe"
+  },
+  {
+   "name": "Baby le Bébé",
+   "what": "Reporting dashboard",
+   "kind": "Dashboard",
+   "label": "Channel performance",
+   "dir": "assets/web/baby-le-bebe-reporting"
+  },
+  {
+   "name": "Lulu and Bread",
+   "what": "Website",
+   "kind": "Website",
+   "label": "luluandbread.com",
+   "url": "https://www.luluandbread.com",
+   "dir": "assets/web/lulu-and-bread"
+  },
+  {
+   "name": "New Familiar Creative",
+   "what": "Agency website",
+   "kind": "Website",
+   "label": "hellonewfam.com",
+   "url": "https://www.hellonewfam.com",
+   "dir": "assets/web/new-familiar-creative"
+  },
+  {
+   "name": "Love Eats",
+   "what": "Shopify site",
+   "kind": "Website",
+   "label": "loveeats.com",
+   "url": "https://www.loveeats.com",
+   "dir": "assets/web/love-eats",
+   "case": "love-eats"
+  }
  ],
  "motion": {
-  "doors": [4, 5, 7],
-  "film": {"src": "/assets/work/for-the-boys/19.jpg", "video": "/assets/work/for-the-boys/19.mp4", "w": 960, "h": 654,
-           "name": "For the Boys", "what": "Rube Goldberg machine film", "case": "for-the-boys"}
+  "doors": [
+   4,
+   5,
+   7
+  ],
+  "film": {
+   "src": "/assets/work/for-the-boys/19.jpg",
+   "video": "/assets/work/for-the-boys/19.mp4",
+   "w": 960,
+   "h": 654,
+   "name": "For the Boys",
+   "what": "Rube Goldberg machine film",
+   "case": "for-the-boys"
+  }
  }
 }
