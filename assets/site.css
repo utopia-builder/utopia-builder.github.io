@@ -222,3 +222,9 @@ h3,.row-a,.foot-line{font-size:18px;line-height:26px}
 .book:hover .book-hint-in,.book-hint:focus-visible .book-hint-in{animation:book-nudge 1.1s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.book:hover .book-hint-in{animation:none}}
 @media (max-width:700px){.book-hint-in{width:48%}.book-hint svg{width:100%}}
+/* Paragraph pass, Dec 17: paragraphs 6px smaller, line height 0.2 tighter; small text kept at or above the eyebrow size */
+p{font-size:12px;line-height:16px}
+.hero>.lede,.prose{font-size:12px;line-height:18px}
+.big{font-size:clamp(20px,calc(2.4vw - 6px),34px);line-height:1}
+.meta dd,.meta li,.row>.row-b,.markrow .label p,.webrow .label p{font-size:12px;line-height:18px}
+p.eyebrow,.eyebrow{font-size:11px;line-height:16px}
