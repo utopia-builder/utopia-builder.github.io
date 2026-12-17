@@ -127,8 +127,15 @@ def home():
     reel = "".join(
         f'<figure><video muted loop playsinline autoplay preload="metadata" poster="/assets/doors/door-{n:02d}.jpg" width="720" height="900">'
         f'<source src="/assets/doors/door-{n:02d}.mp4" type="video/mp4"></video></figure>' for n in (1, 3, 5, 7, 10, 13))
-    feat = [p for p in PROJECTS if p["slug"] in ("baby-le-bebe", "bite-size-advent", "sous-le-manteau", "cheribe", "alasalwa")]
-    tiles = "".join(tile(p, "s8 wide" if i == 0 else "s4") for i, p in enumerate(feat))
+    # Selected work: Text and Marks, then Web and motion, then every case study (Remy, Dec 16)
+    tiles = ('<a class="tile s4" href="/marks/"><figure class="tile-media plate-tile">'
+             '<img src="/assets/marks/opc.svg" alt="OPC mark"></figure>'
+             '<p class="eyebrow">Wordmarks · Lettering</p><h3>Text and Marks</h3></a>'
+             '<a class="tile s4" href="/web/"><figure class="tile-media">'
+             '<video muted loop playsinline autoplay preload="metadata" poster="/assets/work/for-the-boys/19.jpg" width="960" height="654">'
+             '<source src="/assets/work/for-the-boys/19.mp4" type="video/mp4"></video></figure>'
+             '<p class="eyebrow">Sites · Animation · Film</p><h3>Web and motion</h3></a>'
+             + "".join(tile(p, "s8 wide" if i == 0 else "s4") for i, p in enumerate(PROJECTS)))
     body = (hero(e(SITE["roles"]), SITE["statement"], SITE["intro"])
             + f'<section class="wrap grid reel" aria-label="Bite Size Advent door animations">{reel}</section>'
             + section('<h2>Selected work</h2><p><a class="more" href="/work/">All case studies</a></p>', tiles)

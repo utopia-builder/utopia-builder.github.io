@@ -31,15 +31,6 @@
    "label": "hellonewfam.com",
    "url": "https://www.hellonewfam.com",
    "dir": "assets/web/new-familiar-creative"
-  },
-  {
-   "name": "Love Eats",
-   "what": "Shopify site",
-   "kind": "Website",
-   "label": "loveeats.com",
-   "url": "https://www.loveeats.com",
-   "dir": "assets/web/love-eats",
-   "case": "love-eats"
   }
  ],
  "motion": {
